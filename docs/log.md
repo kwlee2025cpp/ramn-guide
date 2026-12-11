@@ -10,4 +10,11 @@ Newest first. One line per session: what was done, on which board, result.
 - ECU A: DFU detected; full 512 KB read: blank (all `0xFF`).
 - ECU A: wrote `ECUA.bin` (`6c1e19c`), read back, **identical**; left DFU.
 - ECU A answered `V` with `V1 SLCAN RAMN (Dec  7 2026)`.
-- Not done yet: multimeter checks, ECU B/C/D, expansion boards.
+- ECU B, C, D (over CAN via ECU A): all blank before; written with
+  `-e -p -v`, `--reset` on D. C and D printed `Target is successfully
+  programmed`; B's output was lost, so B was read back: 132,424 / 132,424
+  bytes match.
+- Bus check: 741 frames in 2 s from 10 CAN IDs. All four ECUs running.
+- Screen module unplugged from its pod carrier and stored on foam; pods still
+  in the panel (waiting for a flush cutter).
+- Not done yet: multimeter checks, expansion boards.
