@@ -34,7 +34,7 @@ you separate them, cut the tabs with flush cutters rather than snapping
 - Hold boards **by the edges**; avoid chips and header pins.
 - Store them in their anti-static bag or on foam, not on plastic.
 - Nitrile gloves are optional: useful when cutting pods out (fibreglass
-  dust) and to keep skin oil off contacts, but ordinary nitrile is **not**
+  dust can make hands itch) and to keep skin oil off contacts, but ordinary nitrile is **not**
   ESD protection. A wrist strap + mat is the proper fix if you do this often.
 - The screen is a separate module plugged into its pod. If you unplug it,
   note how the pin labels line up so it goes back the same way.
