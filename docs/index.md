@@ -36,5 +36,5 @@ move.
 
 ---
 
-*Drafted with AI assistance (Claude, Anthropic) from bench sessions;
-reviewed by Kangwon Lee.*
+*Written by Kangwon Lee with help from Claude (Anthropic). See
+[Credits](credits.md).*
