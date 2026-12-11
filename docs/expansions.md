@@ -38,6 +38,12 @@ and talks on CAN without them.
 - Smooth the leftover nubs with a small file or fine sandpaper (#400 or
   finer). Work over a damp paper towel and wipe the dust up; do not blow it.
   The fibreglass dust can make skin itch, so gloves are reasonable here.
+- **Where to work (e.g. at home):** cut and file inside a cardboard box or
+  shallow tray lined with a damp paper towel. It catches the flying nubs and
+  the dust. Avoid doing it inside a plastic bag: plastic builds static.
+- Cup your other hand loosely over the cutter jaws (nubs can jump) and wear
+  glasses. Afterwards wipe up with the damp towel, fold it and bin it, then
+  wash your hands.
 
 ## 2. Put the screen back on its pod (if it was removed)
 
