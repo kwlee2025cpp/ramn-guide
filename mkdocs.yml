@@ -1,0 +1,29 @@
+site_name: RAMN bench notes
+site_description: Unofficial, tested-as-we-go notes for bringing up a RAMN board
+repo_url: https://github.com/kwlee2025cpp/ramn-guide
+edit_uri: ""
+theme:
+  name: material
+  features:
+    - navigation.sections
+    - content.code.copy
+  palette:
+    - scheme: default
+      toggle: {icon: material/brightness-7, name: Dark mode}
+    - scheme: slate
+      toggle: {icon: material/brightness-4, name: Light mode}
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences
+  - tables
+  - toc: {permalink: true}
+nav:
+  - Home: index.md
+  - Bring-up:
+      - 1. What's in the box: hardware.md
+      - 2. First power: first-power.md
+      - 3. Flash ECU A (USB): ecu-a.md
+      - 4. Flash ECU B, C, D (CAN): ecu-bcd.md
+  - Troubleshooting: troubleshooting.md
+  - Bench log: log.md
