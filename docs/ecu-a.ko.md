@@ -7,7 +7,7 @@
 점퍼 설정이 필요 없습니다.
 
 공식 문서에도 플래싱 방법(Windows 포함)이 있습니다. 이 페이지는 저희가 쓴
-macOS / Linux 명령줄 방법입니다.
+macOS / Linux 명령행 방법입니다.
 
 ## 0. 설치
 
@@ -16,7 +16,7 @@ brew install dfu-util          # macOS
 sudo apt install dfu-util      # Debian / Ubuntu / Raspberry Pi OS
 ```
 
-고정한 커밋의 업스트림 `scripts/firmware/` 에서 `ECUA.bin` 을 다운로드해
+고정한 커밋의 업스트림 `scripts/firmware/` 에서 `ECUA.bin` 을 내려받아
 해시를 확인합니다:
 
 ```bash
