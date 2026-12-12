@@ -30,20 +30,41 @@ and talks on CAN without them.
 
 ## 1. Free the pods from the panel
 
-- Use a **flush cutter** (Korean shops: 니퍼, 정밀 니퍼, 플러시 커터) on the
-  small perforated tabs ("mouse-bites"). Cut close to the pod, flat side of
-  the jaws toward the pod.
-- **Do not** snap the pods out by bending, and do not use scissors or a nail
-  clipper: the squeeze or bend can crack the pod near its edge.
-- Smooth the leftover nubs with a small file or fine sandpaper (#400 or
-  finer). Work over a damp paper towel and wipe the dust up; do not blow it.
-  The fibreglass dust can make skin itch, so gloves are reasonable here.
-- **Where to work (e.g. at home):** cut and file inside a cardboard box or
-  shallow tray lined with a damp paper towel. It catches the flying nubs and
-  the dust. Avoid doing it inside a plastic bag: plastic builds static.
-- Cup your other hand loosely over the cutter jaws (nubs can jump) and wear
-  glasses. Afterwards wipe up with the damp towel, fold it and bin it, then
-  wash your hands.
+![Where to cut, in order](img/panel-cuts.svg)
+
+*Drawn from upstream's panel Gerbers (`hardware/orders/pods_panel`),
+component side up, half-round BODY on the left. Check it matches your panel
+before cutting.*
+
+The panel has **14 perforated tabs** ("mouse-bites", the grey dots): one to
+the top rail and one to the bottom rail for each pod, and a short bridge
+between neighbouring pods. Free **one pod at a time from the left**, so the
+rest of the panel stays stiff:
+
+| Cuts | Frees | Where |
+|------|-------|-------|
+| 1, 2, 3 | BODY | bridge to CHASSIS (middle), then top and bottom rail tabs |
+| 4, 5, 6 | CHASSIS | bridge to SCREENS, then top and bottom |
+| 7, 8, 9 | SCREENS | bridge to POWERTRAIN, then top and bottom |
+| 10, 11 | POWERTRAIN | top and bottom |
+
+- **Tool:** a flush cutter or diagonal cutter (Korean shops: 니퍼). **Do
+  not** snap pods out by bending, and do not use scissors or a nail clipper:
+  the squeeze or bend can crack the pod near its edge.
+- **Cut away from the pod:** bridges in the middle, rail tabs in the 3 mm gap
+  between rail and pod. Use the front of the jaws, close slowly.
+- **SCREENS:** its right-angle pin header sticks out toward CHASSIS, over
+  bridge 4. Cut 4 a little toward the CHASSIS side and keep the jaws off the
+  pins.
+- **Then trim** each pod's leftover stubs back to the perforation in small
+  bites, and file flush with a small file or fine sandpaper (#400 or finer).
+- **Where to work (e.g. at home):** inside a cardboard box or shallow tray
+  lined with a damp paper towel. It catches the flying bits and the dust.
+  Avoid a plastic bag: plastic builds static.
+- Cup your other hand loosely over the jaws (bits can jump) and wear
+  glasses. The fibreglass dust can make skin itch, so gloves are reasonable.
+  Afterwards wipe up with the damp towel (do not blow the dust), fold it and
+  bin it, then wash your hands.
 
 ## 2. Put the screen back on its pod (if it was removed)
 
