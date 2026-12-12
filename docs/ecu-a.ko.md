@@ -89,4 +89,4 @@ s = serial.Serial("/dev/cu.usbmodemXXXX", 115200, timeout=1)  # 내 포트로 �
 s.write(b"V\r"); time.sleep(0.3); print(s.read(200))
 ```
 
-저희 보드의 응답: `V1 SLCAN RAMN (Dec  7 2026 …)`.
+우리 보드의 응답: `V1 SLCAN RAMN (Dec  7 2026 …)`.

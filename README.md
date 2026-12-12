@@ -17,8 +17,9 @@ Bilingual (English / 한국어). Started under kwlee2025cpp; may move to a GitHu
 - **Guide text and photos** (`docs/`): [CC BY 4.0](LICENSE-docs).
   Credit "Kangwon Lee, RAMN bench notes" with a link to
   <https://kwlee2025cpp.github.io/ramn-guide/>.
-- **Exception:** `docs/img/panel-cuts.svg` is adapted from the RAMN hardware
-  design files (© Toyota Motor Corporation, CC BY-SA 4.0) and is therefore
+- **Exception:** `docs/img/panel-cuts.svg`, `docs/img/tp-map-top.svg` and
+  `docs/img/tp-map-bottom.svg` are adapted from the RAMN hardware design
+  files (© Toyota Motor Corporation, CC BY-SA 4.0) and are therefore
   under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 RAMN itself is © Toyota Motor Corporation under its own licenses.

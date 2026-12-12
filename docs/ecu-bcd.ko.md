@@ -65,5 +65,5 @@ frames = [f for f in data.split(b"\r") if f[:1] in b"tTdDbB"]
 print(len(frames), "frames in 2 s")
 ```
 
-저희 보드: **2초에 741 프레임, CAN ID 10개** (`024`, `039`, `062`,
+우리 보드: **2초에 741 프레임, CAN ID 10개** (`024`, `039`, `062`,
 `077`, `098`, `150`, `1A7`, `1B8`, `1BB`, `1D3`).

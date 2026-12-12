@@ -39,7 +39,7 @@ plugins:
             Home: 홈
             Bring-up: 첫 구동
             "1. What's in the box": "1. 구성품"
-            2. First power: 2. 첫 전원 인가
+            2. First power: 2. 첫 전원 연결
             3. Flash ECU A (USB): 3. ECU A 플래싱 (USB)
             4. Flash ECU B, C, D (CAN): 4. ECU B, C, D 플래싱 (CAN)
             5. Expansion boards: 5. 확장 보드

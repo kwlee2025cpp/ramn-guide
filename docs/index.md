@@ -32,7 +32,7 @@ What we used on our board:
   and the `canboot.py` tool.
 - For the pods: a flush or diagonal cutter, a cardboard box or tray, a damp
   paper towel and nitrile gloves.
-- Optional: a multimeter (we used a Hioki 3244-60) and a bit of folded card
+- Optional: a digital multimeter (auto-ranging is easiest) and a bit of folded card
   to prop a pod.
 
 On our board two parts were not fitted: SW3 (lighting switch, CHASSIS) and

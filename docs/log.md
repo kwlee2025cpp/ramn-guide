@@ -24,7 +24,7 @@ Newest first. One line per session: what was done, on which board, result.
 - POWERTRAIN freed the same way (rails cut in the SCREENS / POWERTRAIN gap,
   then the joints bent off along their hole lines).
 - CHASSIS and SCREENS freed last. All four pods are out of the panel.
-- Multimeter, round 1 (USB unplugged, Hioki 3244-60 on Ω, probed from the
+- Multimeter, round 1 (USB unplugged, meter on Ω, probed from the
   underside), test points from the board's design file:
     - TP4 to TP5 (CAN): 60.0 Ω. TP6 to TP7: 59.9 Ω. Both bus terminators
       (120 Ω each, in parallel) are fine.
