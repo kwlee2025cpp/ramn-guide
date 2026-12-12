@@ -1,9 +1,11 @@
 # 6. Watching the bus
 
-!!! warning "Not yet tested"
-    This page is a plan built from the upstream docs and firmware. Only the
-    ID list below has been seen on our board (see [step 4](ecu-bcd.md)).
-    Each section gets an "On our bench" note once we have run it.
+!!! note "Tested on our bench, 2026-12-12 (macOS)"
+    We watched the bus on a Mac with a short Python script that opens ECU A's
+    serial port and listens, the same way as the check in
+    [step 4](ecu-bcd.md#4-check-the-ecus-are-talking). Every control we
+    moved showed up; results are in "On our bench" below. The two routes on
+    this page (Linux `candump`, macOS `can.viewer`) are **not yet tested**.
 
 ECU A is also a **USB-to-CAN adapter** (slcan). Through its USB port you
 can watch every frame the four ECUs send, like a vehicle CAN network.
@@ -34,6 +36,46 @@ IDs we counted in [step 4](ecu-bcd.md#4-check-the-ecus-are-talking).
 
 Upstream says the first two data bytes carry the value, the next two are a
 message counter, and the last four a CRC32 of the first four.
+
+### On our bench
+
+Two recordings, 2026-12-12: 60 s with nothing touched, then 60 s while
+moving each control in turn. Values are data bytes 0 and 1 in hex, read
+with the firmware source at our pinned commit.
+
+| ID | At rest | While moving | Meaning |
+|----|---------|--------------|---------|
+| `024` brake | `00 00` | up to `0F FF` | 12-bit slider value |
+| `039` accelerator | `00 00` | up to `0D B9` (as far as we pushed) | 12-bit slider value |
+| `062` steering | about `07 E5`, jitters | `00 17` to `0F FF` | 12-bit knob value, centre in the middle |
+| `077` shift | `00 01` | byte 1: `02` up, `03` down, `04` right, `05` left, `06` centre press; byte 0 went `00` → `01` on up and back on down | byte 1 = joystick position, byte 0 = gear |
+| `098` horn | `00 FF` | `01 FF` while the centre was pressed | horn on / off |
+| `1A7` turn indicators | `00 00` | `01 00` right, `00 01` left (each press toggles) | indicator state |
+| `1D3` side brake | `00 00` | `01 00` while on | switch state |
+| `150` lights command | `04 00` | `02 00` while the side brake was on | switch position (see below) |
+| `1B8` engine key | `01 00` | no change | key position 1 (SW4 not fitted) |
+| `1BB` LED status (ECU D) | `38` | see below | one bit per LED |
+
+`1BB` byte 0, from the firmware's LED list: `08` D3 tail lamp, `10` D4 low
+beam, `20` D5 high beam, `04` D8 side brake, `40` D1 left turn, `80` D2
+right turn (`01` D6 battery, `02` D7 check engine were not seen). What we
+saw:
+
+- `38` at rest: D3, D4 and D5 on.
+- `3C` with the brake slider up: D8 added.
+- `38` and `B8` alternating about once a second: D2 (right turn)
+  blinking. `78` once after a left press: D1 (left turn).
+- `0C` / `8C` while the side brake was on: D8, D3, and D2 still blinking.
+  D4 and D5 went off, because `150` changed to position 2 at that moment.
+
+**Why D3 to D5 are lit with no lighting switch.** ECU B reports the
+lighting switch at position 4 (far right, high beam), and the firmware
+defines a missing (floating) switch as position 4. ECU D then lights tail
+lamp, low and high beam. So on a board without SW3 this is expected, not a
+fault.
+
+We have not checked why `150` moved to position 2 while the side brake was
+on. With SW3 missing, that input is not connected to anything.
 
 ## Route 1: Linux (Raspberry Pi), upstream's way
 
@@ -90,8 +132,8 @@ watch its ID and write down which byte changes:
 2. Steering knob: `062`.
 3. Side brake: `1D3`.
 4. Joystick up / down, centre, left / right: `077`, `098`, `1A7`.
-5. Lighting: watch `150` with nothing touched. Our board has no SW3, yet
-   D3 to D5 are lit; the value ECU B sends here may show why.
+5. Lighting: watch `150` and `1BB`. On a board without SW3 expect `150`
+   at position 4 and D3 to D5 lit (see above).
 
 ## Upstream references
 

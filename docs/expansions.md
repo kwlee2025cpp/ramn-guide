@@ -182,7 +182,9 @@ ECU D's LEDs), so this also shows the bus works between all four ECUs.
 
 Not tested: the lighting switch and the engine key, because SW3 and SW4 are
 not fitted on our board. With SW3 missing, D3, D4 and D5 were lit from
-power-on; we have not yet checked in the firmware why.
+power-on. That is expected: the firmware reads a missing lighting switch
+as its high-beam position ([step 6](watching-bus.md)). On the bus, ECU D
+also reported D1 (left turn) on after a joystick-left press.
 
 ## Upstream references
 

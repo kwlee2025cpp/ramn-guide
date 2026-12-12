@@ -44,3 +44,9 @@ Newest first. One line per session: what was done, on which board, result.
 - First power with all four pods: screen on, status bar live. Accelerator,
   brake, steering, side brake and joystick all respond (details on
   [page 5](expansions.md)). The whole board works.
+- Watching the bus (board on the Mac, listen-only through ECU A): 60 s at
+  rest, then 60 s moving each control. All 10 IDs present; brake, accel,
+  steering, shift, horn, turn indicators and side brake each changed their
+  ID as expected. `150` reads lighting position 4 with SW3 missing, which
+  explains D3 to D5 being lit. ECU D reported D1 (left turn) on after a
+  left press. Details on [step 6](watching-bus.md).

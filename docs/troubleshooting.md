@@ -38,6 +38,8 @@ Prop the far end with folded card. See
 
 ## D3, D4, D5 are lit with no lighting switch fitted
 
-*Seen 2026-12-12, not diagnosed.* On our board SW3 (CHASSIS lighting switch)
-is not fitted, yet D3, D4 and D5 were lit from power-on. We have not yet
-checked in the firmware why. If you know, tell us.
+*Seen 2026-12-12.* On our board SW3 (CHASSIS lighting switch) is not
+fitted, yet D3, D4 and D5 were lit from power-on. **Expected:** the
+firmware reads a missing switch as its far-right position (high beam), so
+ECU D lights all three. Seen on the bus in
+[step 6](watching-bus.md).

@@ -50,8 +50,7 @@ yourself.
    traffic ([step 4](ecu-bcd.md)).
 5. Free the pods from the panel, attach them, power up and try each
    control ([step 5](expansions.md)).
-6. Watch the frames on the bus through ECU A ([step 6](watching-bus.md);
-   not yet tested).
+6. Watch the frames on the bus through ECU A ([step 6](watching-bus.md)).
 7. Write down what you did and what you saw. Ours is the
    [Bench log](log.md).
 
@@ -66,7 +65,7 @@ If something goes wrong, see [Troubleshooting](troubleshooting.md).
 | Flash ECU A over USB DFU | tested, macOS, 2026-12-12 |
 | Flash ECU B, C, D over CAN | tested, macOS, 2026-12-12 |
 | Expansion boards | [tested 2026-12-12 (SW3, SW4 not fitted)](expansions.md) |
-| Watching the bus | [not yet tested](watching-bus.md) |
+| Watching the bus | [tested 2026-12-12, macOS (Linux route not yet)](watching-bus.md) |
 
 ## Firmware version used
 
