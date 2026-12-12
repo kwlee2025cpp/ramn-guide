@@ -42,7 +42,7 @@ plugins:
             3. Flash ECU A (USB): 3. ECU A 플래싱 (USB)
             4. Flash ECU B, C, D (CAN): 4. ECU B, C, D 플래싱 (CAN)
             5. Expansion boards: 5. 확장 보드
-            6. Watching the bus: 6. 버스 관찰하기
+            6. Watching the bus: 6. CAN 버스 모니터링
             Troubleshooting: 문제 해결
             Bench log: 작업 기록
             Credits: 기여자
