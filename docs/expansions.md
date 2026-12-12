@@ -164,7 +164,7 @@ Every fitted control changed it:
 | Brake slider | POWERTRAIN (C) | BRAKE 100% → 63% → 0%; D8 went out at 0% |
 | Steering knob | CHASSIS (B) | STEER L 98% → R 100% |
 | Side brake switch | CHASSIS (B) | D8 lit again with the brake slider at 0% |
-| Joystick | POWERTRAIN (C) | `UP` / `DW` beside ACCEL when pushed up / down |
+| Joystick | POWERTRAIN (C) | `UP` / `DW` beside ACCEL when pushed up / down; right / left switches ECU A's screen (right showed a `CAN RX MONITOR` page: CAN IDs and their data bytes) |
 
 Each value travels over CAN from one ECU to another (to ECU A's screen, or
 ECU D's LEDs), so this also shows the bus works between all four ECUs.
