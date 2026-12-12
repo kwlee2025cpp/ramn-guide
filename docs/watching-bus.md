@@ -5,7 +5,8 @@
     serial port and listens, the same way as the check in
     [step 4](ecu-bcd.md#4-check-the-ecus-are-talking). Every control we
     moved showed up; results are in "On our bench" below. The macOS
-    `can.viewer` route is tested too; the Linux route is **not yet tested**.
+    `can.viewer` route and the relay are tested too; the Linux route is
+    **not yet tested**.
 
 ECU A is also a **USB-to-CAN adapter** (slcan). Through its USB port you
 can watch every frame the four ECUs send, like a vehicle CAN network.
@@ -128,6 +129,48 @@ Press `q` to quit. Close any other program using the port first.
 values as in "On our bench" above (e.g. `0x150  04 00 …`, `0x1BB  38 00 …`).
 `062`, `024` and `039` update about every 10 ms, the rest about every
 100 ms. No bitrate option was needed.
+
+### Several programs at once: the relay (macOS)
+
+On Linux, `slcand` lets many programs share ECU A. On macOS only one
+program can hold the serial port, so we wrote a small relay:
+[`ramn_relay.py`](tools/ramn_relay.py). It opens the port once and serves
+the frames on your own computer with the **socketcand** protocol (an
+existing "CAN over TCP" text protocol), which python-can can read.
+
+```bash
+python ramn_relay.py /dev/cu.usbmodemXXXX
+```
+
+Wait for the line starting `LISTEN-ONLY relay:`, then in other terminals
+start up to four clients, for example:
+
+```bash
+python -m can.viewer -i socketcand -c can0 \
+    --bus-kwargs host=127.0.0.1 port=29536 2>/dev/null
+```
+
+`2>/dev/null` hides python-can's "Got incomplete message" warnings, which
+are harmless (a frame split across two network reads) but scribble over the
+table. In a script, use
+`can.Bus(interface="socketcand", host="127.0.0.1", port=29536, channel="can0")`.
+Stop the relay with Ctrl-C.
+
+!!! warning "Keep it local and listen-only"
+    socketcand has no password and no encryption: anyone who can reach the
+    port can read the bus. The relay therefore listens on `127.0.0.1` only
+    and refuses `0.0.0.0` unless you add `--allow-any`; don't, on a shared
+    or public network. It is **listen-only**: it never writes to the RAMN
+    bus, and throws away anything a client sends. A relay that could also
+    *send* would let anyone who reaches it inject frames, including
+    diagnostic commands, into the ECUs.
+
+*On our bench, 2026-12-12 (macOS, python-can 4.6.1):* four clients at once
+each received every frame (about 1,480 in 4 s, all 10 IDs); a fifth was
+refused; a garbage handshake was dropped; a brake frame sent by a client
+never reached the bus (`024` stayed `00 00`); `can.viewer` worked through
+it as above. A client started before the relay was listening gave up after
+10 s, hence "wait for the line".
 
 ## What to try
 

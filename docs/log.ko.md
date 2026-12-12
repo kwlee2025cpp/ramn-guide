@@ -49,3 +49,8 @@
   없어 `150` 이 조명 위치 4로 읽히며, 이것이 D3~D5가 켜진 이유. 왼쪽을
   누른 뒤 ECU D가 D1(왼쪽 지시등) 켜짐을 보고. 자세한 내용은
   [6단계](watching-bus.md).
+- macOS: `can.viewer` 로 ECU A를 직접 읽음. 이어서 작은 듣기 전용 릴레이
+  (`ramn_relay.py`, `127.0.0.1` 의 socketcand)로 프로그램 4개가 동시에 관찰.
+  악의적 클라이언트 점검 통과([6단계](watching-bus.md) 참고). Apple
+  Container 기본 커널(6.18.56)에는 CAN 지원이 없음(`AF_CAN`, `vcan` 모두
+  "not supported"). 컨테이너에서 SocketCAN을 쓰려면 커널을 직접 빌드해야 함.

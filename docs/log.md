@@ -50,3 +50,9 @@ Newest first. One line per session: what was done, on which board, result.
   ID as expected. `150` reads lighting position 4 with SW3 missing, which
   explains D3 to D5 being lit. ECU D reported D1 (left turn) on after a
   left press. Details on [step 6](watching-bus.md).
+- macOS: `can.viewer` read ECU A directly. Then a small listen-only relay
+  (`ramn_relay.py`, socketcand over `127.0.0.1`) let four programs watch at
+  once; hostile-client checks passed (see [step 6](watching-bus.md)).
+  Apple Container's stock kernel (6.18.56) has no CAN support (`AF_CAN`
+  and `vcan` both "not supported"), so SocketCAN in a container would need
+  a custom kernel.
