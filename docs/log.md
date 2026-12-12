@@ -32,4 +32,9 @@ Newest first. One line per session: what was done, on which board, result.
       No short. A climbing reading is the rail capacitors charging.
     - Socket pin 1 (3V3) of ECU A, B, C, D to TP1: all far above 0 Ω,
       climbing. No short.
-- Not done yet: multimeter round 2 (powered voltages), attaching pods.
+- Multimeter, round 2 (phone charger, DC V, black probe on TP1):
+    - TP2 (USB 5 V) and TP3 (board 5 V): 5.18 V each.
+    - Socket pin 1 (3V3) of the four ECUs: 3.303, 3.309, 3.313 V and about
+      3.3 V (one reading lost to glare in the photo). All four ECUs powered,
+      as expected once ECU A is flashed.
+- Not done yet: attaching pods.
