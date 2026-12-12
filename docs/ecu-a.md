@@ -15,8 +15,8 @@ brew install dfu-util          # macOS
 sudo apt install dfu-util      # Debian / Ubuntu / Raspberry Pi OS
 ```
 
-Download `ECUA.bin` from upstream `scripts/firmware/` at your pinned commit
-and check it:
+Download [`ECUA.bin`](https://github.com/ToyotaInfoTech/RAMN/raw/6c1e19c6c6c305c797cfe77217355483e165b131/scripts/firmware/ECUA.bin) from upstream
+[`scripts/firmware/`](https://github.com/ToyotaInfoTech/RAMN/tree/6c1e19c6c6c305c797cfe77217355483e165b131/scripts/firmware) at the pinned commit (`6c1e19c`) and check it:
 
 ```bash
 shasum -a 256 ECUA.bin     # macOS  (Linux: sha256sum ECUA.bin)

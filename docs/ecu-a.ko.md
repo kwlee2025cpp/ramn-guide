@@ -6,8 +6,8 @@
 `dfu-util` 로 바로 펌웨어를 쓸 수 있습니다. ST-Link 같은 프로그래머나
 점퍼 설정이 필요 없습니다.
 
-공식 문서에도 플래싱 방법(Windows 포함)이 있습니다. 이 페이지는 저희가 쓴
-macOS / Linux 명령행 방법입니다.
+공식 문서에도 플래싱 방법(Windows 포함)이 있습니다. 여기서는 macOS / Linux
+커맨드라인 방식을 소개합니다.
 
 ## 0. 설치
 
@@ -16,8 +16,8 @@ brew install dfu-util          # macOS
 sudo apt install dfu-util      # Debian / Ubuntu / Raspberry Pi OS
 ```
 
-고정한 커밋의 업스트림 `scripts/firmware/` 에서 `ECUA.bin` 을 내려받아
-해시를 확인합니다:
+고정한 커밋(`6c1e19c`)의 업스트림 [`scripts/firmware/`](https://github.com/ToyotaInfoTech/RAMN/tree/6c1e19c6c6c305c797cfe77217355483e165b131/scripts/firmware) 에서
+[`ECUA.bin`](https://github.com/ToyotaInfoTech/RAMN/raw/6c1e19c6c6c305c797cfe77217355483e165b131/scripts/firmware/ECUA.bin) 을 내려받아 해시를 확인합니다:
 
 ```bash
 shasum -a 256 ECUA.bin     # macOS  (Linux: sha256sum ECUA.bin)
