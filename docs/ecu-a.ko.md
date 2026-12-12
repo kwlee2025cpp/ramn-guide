@@ -16,7 +16,7 @@ brew install dfu-util          # macOS
 sudo apt install dfu-util      # Debian / Ubuntu / Raspberry Pi OS
 ```
 
-고정한 커밋의 업스트림 `scripts/firmware/` 에서 `ECUA.bin` 을 내려받아
+고정한 커밋의 업스트림 `scripts/firmware/` 에서 `ECUA.bin` 을 다운로드해
 해시를 확인합니다:
 
 ```bash
