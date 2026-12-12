@@ -39,14 +39,24 @@ before cutting.*
 The panel has **14 perforated tabs** ("mouse-bites", the grey dots): one to
 the top rail and one to the bottom rail for each pod, and a short bridge
 between neighbouring pods. Free **one pod at a time from the left**, so the
-rest of the panel stays stiff:
+rest of the panel stays stiff. For each pod, cut the two rail tabs first
+(easy to reach), then the bridge:
 
 | Cuts | Frees | Where |
 |------|-------|-------|
-| 1, 2, 3 | BODY | bridge to CHASSIS (middle), then top and bottom rail tabs |
-| 4, 5, 6 | CHASSIS | bridge to SCREENS, then top and bottom |
-| 7, 8, 9 | SCREENS | bridge to POWERTRAIN, then top and bottom |
+| 1, 2, 3 | BODY | top and bottom rail tabs, then bridge to CHASSIS (middle) |
+| 4, 5, 6 | CHASSIS | top and bottom, then bridge to SCREENS |
+| 7, 8, 9 | SCREENS | top and bottom, then bridge to POWERTRAIN |
 | 10, 11 | POWERTRAIN | top and bottom |
+
+**If the cutter does not reach a bridge** (the handles hit the rail, as on
+our bench): lift the panel on two books so there is space under the
+bridge, and tilt the cutter so the handles point up (about 45 to 60°). One
+jaw goes on top of the bridge, one underneath, the blade edge across the
+bridge's 6 mm width. If it still does not fit, stop and use a smaller
+precision cutter; do not twist.
+
+![Cutting a bridge with the cutter tilted](img/bridge-cut.svg)
 
 - **Tool:** a flush cutter or diagonal cutter (Korean shops: 니퍼). **Do
   not** snap pods out by bending, and do not use scissors or a nail clipper:
@@ -54,7 +64,7 @@ rest of the panel stays stiff:
 - **Cut away from the pod:** bridges in the middle, rail tabs in the 3 mm gap
   between rail and pod. Use the front of the jaws, close slowly.
 - **SCREENS:** its right-angle pin header sticks out toward CHASSIS, over
-  bridge 4. Cut 4 a little toward the CHASSIS side and keep the jaws off the
+  bridge 6. Cut 6 a little toward the CHASSIS side and keep the jaws off the
   pins.
 - **Then trim** each pod's leftover stubs back to the perforation in small
   bites, and file flush with a small file or fine sandpaper (#400 or finer).
