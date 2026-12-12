@@ -24,7 +24,7 @@ Miniature Network: STM32L552 ECU 4개가 하나의 CAN / CAN-FD 버스로 연결
 | 첫 전원 (충전기) | 시험 완료, macOS 작업대, 2026-12-12 |
 | ECU A USB DFU 플래싱 | 시험 완료, macOS, 2026-12-12 |
 | ECU B, C, D CAN 플래싱 | 시험 완료, macOS, 2026-12-12 |
-| 확장 보드 | [포드 분리 시험함 2026-12-12, 장착은 시험 전](expansions.md) |
+| 확장 보드 | [시험함 2026-12-12 (SW3, SW4 미실장)](expansions.md) |
 
 ## 사용한 펌웨어 버전
 

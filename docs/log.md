@@ -37,4 +37,8 @@ Newest first. One line per session: what was done, on which board, result.
     - Socket pin 1 (3V3) of the four ECUs: 3.303, 3.309, 3.313 V and about
       3.3 V (one reading lost to glare in the photo). All four ECUs powered,
       as expected once ECU A is flashed.
-- Not done yet: attaching pods.
+- Pods attached (USB unplugged): BODY on D, screen into J5, SCREENS on A,
+  CHASSIS on B, POWERTRAIN on C. Each checked by photo before pressing.
+- First power with all four pods: screen on, status bar live. Accelerator,
+  brake, steering, side brake and joystick all respond (details on
+  [page 5](expansions.md)). The whole board works.

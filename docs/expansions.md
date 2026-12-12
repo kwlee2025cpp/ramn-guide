@@ -1,10 +1,11 @@
 # 5. Expansion boards
 
-!!! warning "Partly tested"
-    Section 1 (freeing the pods) is tested on our bench. Sections 2 to 4 are
-    not yet: they are written from upstream's documentation (links at the
-    bottom) and will be updated, with photos, after the first assembly. If anything here disagrees
-    with upstream, trust upstream and tell us.
+!!! note "Tested on our bench, 2026-12-12"
+    All four sections were done on one board, with the result notes marked
+    "On our bench". Our board had two parts not fitted (the CHASSIS lighting
+    switch SW3 and the BODY engine key SW4), so those two controls are not
+    tested. If anything here disagrees with upstream, trust upstream and
+    tell us.
 
 The expansion boards ("pods") add the controls: screen, knobs, sliders, key,
 LEDs. They are **not needed** for flashing or for CAN work; the board runs
@@ -95,6 +96,12 @@ VIN`. Upstream only tested screens in J5.
   **LIT**.
 - J4, just below J5, looks similar. Do not use it.
 - The glass is fragile; press on the board edges, not on the glass.
+- Hold the Screens pod from behind while you push, or take the pod off
+  first; otherwise the push levers the pod and bends its pins.
+
+**On our bench:** with the labels matched, the screen's two end pins (Lite,
+Vin) sat in J5's two end holes, glass facing out, same side as the pod's
+printed labels. Leave the protective film on until you are done.
 
 ## 3. Attach each pod
 
@@ -110,7 +117,20 @@ different directions depending on where they sit on the board.
 4. Compare with upstream's photo of an assembled board and its per-ECU
    socket diagrams (links below) before powering on.
 
-*To be added after our first assembly: photos of each pod in place.*
+**On our bench:**
+
+- BODY, CHASSIS and POWERTRAIN lie flat, components up, overhanging the
+  board edge. SCREENS stands upright with its printed side facing the
+  middle of the board.
+- A thin band (about 2 mm) of bare gold pin stays visible between each flat
+  pod and its socket. It was the same on all three pods, so it is how these
+  connectors stack, not a half-seated pod. What matters is that the band is
+  the **same height at both ends**.
+- The flat pods have no standoffs. If one droops, push it level again and
+  prop its far end (folded card works) so its weight does not lever the
+  pins.
+- We checked each pod by photo before pressing: both ends of the pin row
+  flush with both ends of the socket.
 
 ## 4. First power with pods
 
@@ -133,6 +153,25 @@ If the screen does not show `STEER 0%` with the steering knob centred, the
 ECU B firmware does not match the potentiometer type (see upstream).
 
 The knob caps can fall off; keep them.
+
+**On our bench** (phone charger, all four pods): the screen started at once
+with a falling-character animation and a status bar `STEER BRAKE ACCEL HB`.
+Every fitted control changed it:
+
+| Control | Pod (ECU) | What we saw |
+|---------|-----------|-------------|
+| Accelerator slider | POWERTRAIN (C) | ACCEL 100% → 45% → 0% |
+| Brake slider | POWERTRAIN (C) | BRAKE 100% → 63% → 0%; D8 went out at 0% |
+| Steering knob | CHASSIS (B) | STEER L 98% → R 100% |
+| Side brake switch | CHASSIS (B) | D8 lit again with the brake slider at 0% |
+| Joystick | POWERTRAIN (C) | `UP` / `DW` beside ACCEL when pushed up / down |
+
+Each value travels over CAN from one ECU to another (to ECU A's screen, or
+ECU D's LEDs), so this also shows the bus works between all four ECUs.
+
+Not tested: the lighting switch and the engine key, because SW3 and SW4 are
+not fitted on our board. With SW3 missing, D3, D4 and D5 were lit from
+power-on; we have not yet checked in the firmware why.
 
 ## Upstream references
 
