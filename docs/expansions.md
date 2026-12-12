@@ -103,6 +103,8 @@ VIN`. Upstream only tested screens in J5.
 Vin) sat in J5's two end holes, glass facing out, same side as the pod's
 printed labels. Leave the protective film on until you are done.
 
+![Screen in J5: Lite at the left end, Vin at the right end](img/bench/screen-in-j5.jpg){ width="600" }
+
 ## 3. Attach each pod
 
 Every ECU has the same 26-pin socket (2 rows of 13), but the sockets face
@@ -132,6 +134,11 @@ different directions depending on where they sit on the board.
 - We checked each pod by photo before pressing: both ends of the pin row
   flush with both ends of the socket.
 
+![BODY held over the ECU D socket before pressing](img/bench/body-over-ecu-d.jpg){ width="600" }
+
+![Side view: the same thin band of bare pin along the whole connector](img/bench/body-gap-side.jpg){ width="600" }
+
+
 ## 4. First power with pods
 
 Power from a phone charger first, as in [step 2](first-power.md). Then
@@ -158,6 +165,8 @@ The knob caps can fall off; keep them.
 with a falling-character animation and a status bar `STEER BRAKE ACCEL HB`.
 Every fitted control changed it:
 
+![First power with all four pods: screen running, BODY LEDs lit](img/bench/first-power.jpg){ width="600" }
+
 | Control | Pod (ECU) | What we saw |
 |---------|-----------|-------------|
 | Accelerator slider | POWERTRAIN (C) | ACCEL 100% → 45% → 0% |
@@ -168,6 +177,8 @@ Every fitted control changed it:
 
 Each value travels over CAN from one ECU to another (to ECU A's screen, or
 ECU D's LEDs), so this also shows the bus works between all four ECUs.
+
+![Joystick right: ECU A's CAN RX MONITOR page](img/bench/can-rx-monitor.jpg){ width="600" }
 
 Not tested: the lighting switch and the engine key, because SW3 and SW4 are
 not fitted on our board. With SW3 missing, D3, D4 and D5 were lit from
