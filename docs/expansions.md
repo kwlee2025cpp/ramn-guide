@@ -56,6 +56,17 @@ handles hit the rail.)
 
 - **CHASSIS:** its silver hand-brake slide switch (SW2) overhangs the edge
   next to bridge 3. Keep the jaws on the BODY half of that bridge.
+- **Joints under a header: snap, don't cut.** On some pods the 26-pin header
+  overhangs the edge right above a joint, so the cutter cannot get a jaw
+  on top. Per the panel design files: BODY's top rail joint (cut 10),
+  CHASSIS's top rail joint, and POWERTRAIN's edge at bridge 9. Do this only
+  when that is the **last** joint holding the piece: lay the pod flat,
+  press it down next to the joint (not on the header), and bend the strip
+  **downward**, away from the header, slowly, until it cracks along the hole
+  line. Never bend upward into the header. *Tested on BODY, 2026-12-12: it
+  broke cleanly along the holes.*
+- **Check the edge under the header** afterwards: a leftover nub there can
+  stop the pod seating fully on the main board.
 - **Tool:** a flush cutter or diagonal cutter (Korean shops: 니퍼). **Do
   not** snap pods out by bending, and do not use scissors or a nail clipper:
   the squeeze or bend can crack the pod near its edge.

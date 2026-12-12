@@ -18,5 +18,7 @@ Newest first. One line per session: what was done, on which board, result.
 - Screen module unplugged from its pod carrier and stored on foam.
 - Panel: a large diagonal cutter could not reach the BODY / CHASSIS bridge
   (handles hit the rail). Cutting both rails in that gap first worked; the
-  bridge then broke cleanly along its perforation. BODY is free.
+  bridge then broke cleanly along its perforation. BODY's bottom rail joint
+  was cut; its top rail joint sits under the J8 header, so it was snapped
+  downward (pod held flat) and broke along the holes. BODY is free.
 - Not done yet: multimeter checks, the other three pods, attaching pods.
