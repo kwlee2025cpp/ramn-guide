@@ -15,6 +15,8 @@ Newest first. One line per session: what was done, on which board, result.
   programmed`; B's output was lost, so B was read back: 132,424 / 132,424
   bytes match.
 - Bus check: 741 frames in 2 s from 10 CAN IDs. All four ECUs running.
-- Screen module unplugged from its pod carrier and stored on foam; pods still
-  in the panel (waiting for a flush cutter).
-- Not done yet: multimeter checks, expansion boards.
+- Screen module unplugged from its pod carrier and stored on foam.
+- Panel: a large diagonal cutter could not reach the BODY / CHASSIS bridge
+  (handles hit the rail). Cutting both rails in that gap first worked; the
+  bridge then broke cleanly along its perforation. BODY is free.
+- Not done yet: multimeter checks, the other three pods, attaching pods.

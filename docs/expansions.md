@@ -38,26 +38,24 @@ before cutting.*
 
 The panel has **14 perforated tabs** ("mouse-bites", the grey dots): one to
 the top rail and one to the bottom rail for each pod, and a short bridge
-between neighbouring pods. Free **one pod at a time from the left**, so the
-rest of the panel stays stiff. For each pod, cut the two rail tabs first
-(easy to reach), then the bridge:
+between neighbouring pods. Work **one gap at a time from the left**. The rails are only the frame,
+so cut them first: that opens room for the cutter to reach the bridge.
 
-| Cuts | Frees | Where |
-|------|-------|-------|
-| 1, 2, 3 | BODY | top and bottom rail tabs, then bridge to CHASSIS (middle) |
-| 4, 5, 6 | CHASSIS | top and bottom, then bridge to SCREENS |
-| 7, 8, 9 | SCREENS | top and bottom, then bridge to POWERTRAIN |
-| 10, 11 | POWERTRAIN | top and bottom |
+| Cuts | What | How |
+|------|------|-----|
+| 1, 2 | top and bottom rail, in the BODY / CHASSIS gap | straight across, cutter flat, from the outside edge |
+| 3 | bridge BODY / CHASSIS | through the opening you just made; BODY comes away |
+| 4, 5, 6 | same for the CHASSIS / SCREENS gap | |
+| 7, 8, 9 | same for the SCREENS / POWERTRAIN gap | |
+| 10 to 17 | the rail joints on each loose piece | easy now; cut in the gap, then trim |
 
-**If the cutter does not reach a bridge** (the handles hit the rail, as on
-our bench): lift the panel on two books so there is space under the
-bridge, and tilt the cutter so the handles point up (about 45 to 60°). One
-jaw goes on top of the bridge, one underneath, the blade edge across the
-bridge's 6 mm width. If it still does not fit, stop and use a smaller
-precision cutter; do not twist.
+*Tested for the BODY / CHASSIS gap on our bench, 2026-12-12: the bridge
+broke cleanly along the perforation line, as designed.* (Our first plan,
+cutting the bridge with the rails still on, did not work: the cutter's
+handles hit the rail.)
 
-![Cutting a bridge with the cutter tilted](img/bridge-cut.svg)
-
+- **CHASSIS:** its silver hand-brake slide switch (SW2) overhangs the edge
+  next to bridge 3. Keep the jaws on the BODY half of that bridge.
 - **Tool:** a flush cutter or diagonal cutter (Korean shops: 니퍼). **Do
   not** snap pods out by bending, and do not use scissors or a nail clipper:
   the squeeze or bend can crack the pod near its edge.
