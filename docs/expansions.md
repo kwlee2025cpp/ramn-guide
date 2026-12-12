@@ -139,7 +139,7 @@ different directions depending on where they sit on the board.
 
 ![BODY held over the ECU D socket before pressing](img/bench/body-over-ecu-d.jpg){ width="600" }
 
-![Side view: the same thin band of bare pin along the whole connector](img/bench/body-gap-side.jpg){ width="600" }
+![Side view: the same thin band of bare pin along the whole connector (arrows: equal at both ends)](img/bench/body-gap-side.jpg){ width="600" }
 
 
 ## 4. First power with pods

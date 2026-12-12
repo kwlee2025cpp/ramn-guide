@@ -134,7 +134,7 @@ VIN` 입니다. 업스트림은 J5에서만 화면을 테스트했습니다.
 
 ![누르기 전 ECU D 소켓 위에 맞춘 BODY](img/bench/body-over-ecu-d.jpg){ width="600" }
 
-![옆에서 본 모습: 커넥터 전체에서 같은 높이로 보이는 금색 핀](img/bench/body-gap-side.jpg){ width="600" }
+![옆에서 본 모습: 커넥터 전체에서 같은 높이로 보이는 금색 핀(화살표: 양 끝 높이가 같음)](img/bench/body-gap-side.jpg){ width="600" }
 
 
 ## 4. 포드 장착 후 첫 전원 인가 { #4-first-power-with-pods }
