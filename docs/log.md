@@ -21,4 +21,6 @@ Newest first. One line per session: what was done, on which board, result.
   bridge then broke cleanly along its perforation. BODY's bottom rail joint
   was cut; its top rail joint sits under the J8 header, so it was snapped
   downward (pod held flat) and broke along the holes. BODY is free.
+- POWERTRAIN freed the same way (rails cut in the SCREENS / POWERTRAIN gap,
+  then the joints bent off along their hole lines).
 - Not done yet: multimeter checks, the other three pods, attaching pods.
