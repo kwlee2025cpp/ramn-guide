@@ -31,6 +31,9 @@ CAN 통신을 합니다.
 
 ![자르는 위치와 순서](img/panel-cuts.svg)
 
+*RAMN 하드웨어 설계 파일을 바탕으로 그린 그림, © Toyota Motor Corporation,
+[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.ko).*
+
 *업스트림 패널 거버(`hardware/orders/pods_panel`)로 그린 그림입니다. 부품
 면이 위, 반원 모양 BODY가 왼쪽입니다. 자르기 전에 내 패널과 같은지
 확인하십시오.*

@@ -33,6 +33,9 @@ and talks on CAN without them.
 
 ![Where to cut, in order](img/panel-cuts.svg)
 
+*Drawing adapted from the RAMN hardware design files, © Toyota Motor
+Corporation, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).*
+
 *Drawn from upstream's panel Gerbers (`hardware/orders/pods_panel`),
 component side up, half-round BODY on the left. Check it matches your panel
 before cutting.*

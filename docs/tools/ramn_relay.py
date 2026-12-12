@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Kangwon Lee
 """ramn_relay.py: share RAMN ECU A's slcan port with several programs (macOS).
 
 macOS has no SocketCAN, so only one program at a time can open ECU A's
