@@ -25,7 +25,7 @@ we go on a real board.
 | First power (charger) | tested, macOS bench, 2026-12-12 |
 | Flash ECU A over USB DFU | tested, macOS, 2026-12-12 |
 | Flash ECU B, C, D over CAN | tested, macOS, 2026-12-12 |
-| Expansion boards | [draft, UNTESTED](expansions.md) |
+| Expansion boards | [freeing pods tested 2026-12-12; attaching UNTESTED](expansions.md) |
 
 ## Firmware version used
 

@@ -23,4 +23,5 @@ Newest first. One line per session: what was done, on which board, result.
   downward (pod held flat) and broke along the holes. BODY is free.
 - POWERTRAIN freed the same way (rails cut in the SCREENS / POWERTRAIN gap,
   then the joints bent off along their hole lines).
+- CHASSIS and SCREENS freed last. All four pods are out of the panel.
 - Not done yet: multimeter checks, the other three pods, attaching pods.

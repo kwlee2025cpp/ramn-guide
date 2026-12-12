@@ -1,9 +1,9 @@
 # 5. Expansion boards
 
-!!! warning "UNTESTED draft"
-    We have not done this step on our bench yet. This page is written from
-    upstream's documentation (links at the bottom) and will be updated, with
-    photos, after the first board is assembled. If anything here disagrees
+!!! warning "Partly tested"
+    Section 1 (freeing the pods) is tested on our bench. Sections 2 to 4 are
+    not yet: they are written from upstream's documentation (links at the
+    bottom) and will be updated, with photos, after the first assembly. If anything here disagrees
     with upstream, trust upstream and tell us.
 
 The expansion boards ("pods") add the controls: screen, knobs, sliders, key,
@@ -49,8 +49,8 @@ so cut them first: that opens room for the cutter to reach the bridge.
 | 7, 8, 9 | same for the SCREENS / POWERTRAIN gap | |
 | 10 to 17 | the rail joints on each loose piece | easy now; cut in the gap, then trim |
 
-*Tested for the BODY / CHASSIS gap on our bench, 2026-12-12: the bridge
-broke cleanly along the perforation line, as designed.* (Our first plan,
+*Tested on our bench, 2026-12-12: all four pods freed this way with a
+large diagonal cutter; every joint broke cleanly along its hole line.* (Our first plan,
 cutting the bridge with the rails still on, did not work: the cutter's
 handles hit the rail.)
 
