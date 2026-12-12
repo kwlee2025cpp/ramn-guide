@@ -4,8 +4,8 @@
     We watched the bus on a Mac with a short Python script that opens ECU A's
     serial port and listens, the same way as the check in
     [step 4](ecu-bcd.md#4-check-the-ecus-are-talking). Every control we
-    moved showed up; results are in "On our bench" below. The two routes on
-    this page (Linux `candump`, macOS `can.viewer`) are **not yet tested**.
+    moved showed up; results are in "On our bench" below. The macOS
+    `can.viewer` route is tested too; the Linux route is **not yet tested**.
 
 ECU A is also a **USB-to-CAN adapter** (slcan). Through its USB port you
 can watch every frame the four ECUs send, like a vehicle CAN network.
@@ -122,6 +122,12 @@ python -m can.viewer -i slcan -c /dev/cu.usbmodemXXXX
 ```
 
 Press `q` to quit. Close any other program using the port first.
+
+*On our bench, 2026-12-12 (python-can 4.6.1, run from the conda env's
+`python`):* the table came up straight away with all 10 IDs and the same
+values as in "On our bench" above (e.g. `0x150  04 00 …`, `0x1BB  38 00 …`).
+`062`, `024` and `039` update about every 10 ms, the rest about every
+100 ms. No bitrate option was needed.
 
 ## What to try
 
