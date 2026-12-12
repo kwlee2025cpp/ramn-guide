@@ -39,6 +39,7 @@ plugins:
             3. Flash ECU A (USB): 3. ECU A 플래싱 (USB)
             4. Flash ECU B, C, D (CAN): 4. ECU B, C, D 플래싱 (CAN)
             5. Expansion boards: 5. 확장 보드
+            6. Watching the bus: 6. 버스 관찰하기
             Troubleshooting: 문제 해결
             Bench log: 작업 기록
             Credits: 기여자
@@ -50,6 +51,7 @@ nav:
       - 3. Flash ECU A (USB): ecu-a.md
       - 4. Flash ECU B, C, D (CAN): ecu-bcd.md
       - 5. Expansion boards: expansions.md
+      - 6. Watching the bus: watching-bus.md
   - Troubleshooting: troubleshooting.md
   - Bench log: log.md
   - Credits: credits.md
