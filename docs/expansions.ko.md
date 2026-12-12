@@ -156,7 +156,7 @@ Body 포드(ECU D)의 LED (업스트림 기준):
 | 브레이크 슬라이더 | POWERTRAIN (C) | BRAKE 100% → 63% → 0%, 0%에서 D8 꺼짐 |
 | 조향 노브 | CHASSIS (B) | STEER L 98% → R 100% |
 | 사이드 브레이크 스위치 | CHASSIS (B) | 브레이크 슬라이더 0%에서도 D8 다시 켜짐 |
-| 조이스틱 | POWERTRAIN (C) | 위 / 아래로 밀면 ACCEL 옆에 `UP` / `DW`, 오른쪽 / 왼쪽은 ECU A 화면 전환(오른쪽에서 `CAN RX MONITOR` 화면: CAN ID와 데이터 바이트) |
+| 조이스틱 | POWERTRAIN (C) | 위 / 아래로 밀면 ACCEL 옆에 `UP` / `DW`, 오른쪽 / 왼쪽은 ECU A 화면 전환(오른쪽에서 `CAN RX MONITOR` 화면: CAN ID와 데이터 바이트), 가운데 누르면 `MD`, D2(우측 방향지시등) 켜짐 확인 |
 
 각 값은 CAN으로 다른 ECU(ECU A 화면, ECU D LED)에 전달되므로, ECU 4개
 사이의 버스가 동작한다는 것도 확인됩니다.
