@@ -24,8 +24,10 @@
 
 They are not needed for power-up or flashing. If they are still in the
 panel, leave them there until the main board is flashed and working. When
-you separate them, cut the tabs with flush cutters rather than snapping
-(bending can crack parts near the edge, or the screen glass). Details: [step 5](expansions.md).
+you separate them, cut the joints with a flush or diagonal cutter wherever
+the cutter can reach; a few joints that sit under a header have to be
+snapped instead. We unplugged the screen module first. Details and order:
+[step 5](expansions.md).
 
 ## Handling
 
