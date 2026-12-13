@@ -18,8 +18,9 @@ values do not change.
 
 ## Who sends what
 
-From the upstream firmware at our pinned commit
-(`ramn_vehicle_specific.h`, `ramn_traffic_profiles.c`). These are the 10
+From the upstream firmware at our pinned commit (`6c1e19c`):
+[`ramn_vehicle_specific.h`](https://github.com/ToyotaInfoTech/RAMN/blob/6c1e19c6c6c305c797cfe77217355483e165b131/firmware/RAMNV1/Core/Inc/ramn_vehicle_specific.h),
+[`ramn_traffic_profiles.c`](https://github.com/ToyotaInfoTech/RAMN/blob/6c1e19c6c6c305c797cfe77217355483e165b131/firmware/RAMNV1/Core/Src/ramn_traffic_profiles.c). These are the 10
 IDs we counted in [step 4](ecu-bcd.md#4-check-the-ecus-are-talking).
 
 | ID (hex) | Signal | Sent by | Pod control |
@@ -42,7 +43,7 @@ message counter, and the last four a CRC32 of the first four.
 
 Two recordings, 2026-12-12: 60 s with nothing touched, then 60 s while
 moving each control in turn. Values are data bytes 0 and 1 in hex, read
-with the firmware source at our pinned commit.
+with the firmware source at our [pinned commit](https://github.com/ToyotaInfoTech/RAMN/tree/6c1e19c6c6c305c797cfe77217355483e165b131).
 
 | ID | At rest | While moving | Meaning |
 |----|---------|--------------|---------|

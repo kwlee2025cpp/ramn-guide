@@ -17,8 +17,9 @@ ECU A는 **USB-CAN 어댑터**(slcan) 역할도 합니다. ECU A의 USB 포트�
 
 ## 어떤 ECU가 무엇을 보내나
 
-고정한 커밋의 업스트림 펌웨어 기준(`ramn_vehicle_specific.h`,
-`ramn_traffic_profiles.c`)입니다.
+고정한 커밋(`6c1e19c`)의 업스트림 펌웨어 기준
+([`ramn_vehicle_specific.h`](https://github.com/ToyotaInfoTech/RAMN/blob/6c1e19c6c6c305c797cfe77217355483e165b131/firmware/RAMNV1/Core/Inc/ramn_vehicle_specific.h),
+[`ramn_traffic_profiles.c`](https://github.com/ToyotaInfoTech/RAMN/blob/6c1e19c6c6c305c797cfe77217355483e165b131/firmware/RAMNV1/Core/Src/ramn_traffic_profiles.c))입니다.
 [4단계](ecu-bcd.md#4-check-the-ecus-are-talking)에서 센 ID 10개입니다.
 
 | ID (16진수) | 신호 | 송신 ECU | 포드 조작부 |
@@ -41,7 +42,7 @@ ECU A는 **USB-CAN 어댑터**(slcan) 역할도 합니다. ECU A의 USB 포트�
 
 2026-12-12에 60초씩 두 번 기록했습니다. 처음에는 아무것도 건드리지 않고,
 두 번째는 조작부를 하나씩 움직이며 기록했습니다. 값은 데이터 0, 1번
-바이트(16진수)이며, 고정한 커밋의 펌웨어 소스를 보고 해석했습니다.
+바이트(16진수)이며, [고정한 커밋](https://github.com/ToyotaInfoTech/RAMN/tree/6c1e19c6c6c305c797cfe77217355483e165b131)의 펌웨어 소스를 보고 해석했습니다.
 
 | ID | 정지 상태 | 움직일 때 | 의미 |
 |----|-----------|-----------|------|
