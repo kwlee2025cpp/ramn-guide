@@ -3,12 +3,10 @@
 *Seen on one set, 2026-12-12. Your set may differ.*
 
 !!! warning "Open the parcel carefully"
-    Our parcel from the board maker held a lot of what looked like
-    glass-fibre fragments, and the skin irritation it caused lasted weeks.
-    Yours may arrive clean, but take care anyway: **wear gloves and a mask
-    whenever you handle the delivery box**, open it over a damp paper towel,
-    keep it away from your face and your phone, then fold the towel away and
-    wash your hands. If irritation lasts, see a
+    The delivery box may arrive with what looks like glass-fibre dust on it.
+    **Wear gloves and a mask whenever you handle the delivery box**, open it
+    over a damp paper towel, keep it away from your face and your phone, then
+    fold the towel away and wash your hands. If irritation lasts, see a
     doctor.
 
 - **Main board** (yellow, "RAMN V1"): four ECUs labeled A, B, C, D, the CAN
