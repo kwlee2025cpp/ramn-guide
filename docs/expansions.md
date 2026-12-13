@@ -88,6 +88,8 @@ handles hit the rail.)
   glasses. The fibreglass dust can make skin itch, so gloves are reasonable.
   Afterwards wipe up with the damp towel (do not blow the dust), fold it and
   bin it, then wash your hands.
+- Filing and sanding make the finest dust. Work lightly over the damp towel,
+  don't breathe the dust in (a mask helps), and keep food and children away.
 
 ## 2. Put the screen back on its pod (if it was removed)
 

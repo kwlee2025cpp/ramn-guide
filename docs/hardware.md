@@ -2,6 +2,14 @@
 
 *Seen on one set, 2026-12-12. Your set may differ.*
 
+!!! warning "Open the parcel carefully"
+    Our parcel from the board maker held a lot of what looked like
+    glass-fibre fragments, and the skin irritation it caused lasted weeks.
+    Yours may arrive clean, but take care anyway: open it over a damp paper
+    towel, wear nitrile gloves, keep it away from your face and your phone,
+    then fold the towel away and wash your hands. If irritation lasts, see a
+    doctor.
+
 - **Main board** (yellow, "RAMN V1"): four ECUs labeled A, B, C, D, the CAN
   bus between them, and one **micro-USB** connector (J1).
 - **Four expansion boards**, which may still be joined in a production panel:
