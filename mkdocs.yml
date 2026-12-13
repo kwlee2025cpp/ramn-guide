@@ -36,6 +36,8 @@ plugins:
         - locale: ko
           name: 한국어
           build: true
+          site_name: RAMN 실습 노트
+          site_description: RAMN 보드를 직접 해 보며 정리한 비공식 실습 노트
           nav_translations:
             Home: 홈
             Bring-up: 첫 구동
