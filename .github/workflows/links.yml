@@ -1,0 +1,50 @@
+name: Check links
+# Every push and PR: links, images and #anchors inside the guide (offline).
+# Mondays and on demand: also the external sites, with a 1-day cache.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "17 2 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      # Built under check/ramn-guide/ so root links like /ramn-guide/ko/
+      # resolve against --root-dir.
+      - run: mkdocs build --strict -d check/ramn-guide
+      - name: Pick mode
+        id: mode
+        run: |
+          if [ "${{ github.event_name }}" = schedule ] \
+            || [ "${{ github.event_name }}" = workflow_dispatch ]; then
+            echo "extra=--cache --max-cache-age 1d --max-concurrency 4" \
+              >> "$GITHUB_OUTPUT"
+          else
+            echo "extra=--offline" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/cache@v6
+        with:
+          path: .lycheecache
+          key: lychee-${{ github.sha }}
+          restore-keys: lychee-
+      - uses: lycheeverse/lychee-action@v2.9.0
+        with:
+          args: >-
+            ${{ steps.mode.outputs.extra }}
+            --root-dir ${{ github.workspace }}/check
+            --include-fragments
+            --exclude fonts.gstatic.com
+            --exclude fonts.googleapis.com
+            --no-progress
+            'check/**/*.html'
+          fail: true
