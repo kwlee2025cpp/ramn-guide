@@ -1,0 +1,1265 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Unofficial, tested-as-we-go notes for bringing up a RAMN board">
+      
+      
+      
+        <link rel="canonical" href="https://kwlee2025cpp.github.io/ramn-guide/watching-bus/">
+      
+      
+        <link rel="prev" href="../expansions/">
+      
+      
+        <link rel="next" href="../troubleshooting/">
+      
+      
+        
+          <link rel="alternate" href="./" hreflang="en">
+        
+          <link rel="alternate" href="../ko/watching-bus/" hreflang="ko">
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>6. Watching the bus - RAMN bench notes</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#6-watching-the-bus" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="RAMN bench notes" class="md-header__button md-logo" aria-label="RAMN bench notes" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            RAMN bench notes
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              6. Watching the bus
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Select language">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="./" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../ko/watching-bus/" hreflang="ko" class="md-select__link">
+              한국어
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/kwlee2025cpp/ramn-guide" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="RAMN bench notes" class="md-nav__button md-logo" aria-label="RAMN bench notes" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    RAMN bench notes
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/kwlee2025cpp/ramn-guide" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bring-up
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Bring-up
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../hardware/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. What's in the box
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../first-power/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. First power
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ecu-a/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Flash ECU A (USB)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ecu-bcd/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Flash ECU B, C, D (CAN)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../expansions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Expansion boards
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Watching the bus
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Watching the bus
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#who-sends-what" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Who sends what
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Who sends what">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#on-our-bench" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        On our bench
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#route-1-linux-raspberry-pi-upstreams-way" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Route 1: Linux (Raspberry Pi), upstream's way
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#route-2-macos-with-python-can" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Route 2: macOS, with python-can
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Route 2: macOS, with python-can">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#several-programs-at-once-the-relay-macos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Several programs at once: the relay (macOS)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-to-try" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What to try
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#upstream-references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Upstream references
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Troubleshooting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../log/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bench log
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../credits/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Credits
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#who-sends-what" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Who sends what
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Who sends what">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#on-our-bench" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        On our bench
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#route-1-linux-raspberry-pi-upstreams-way" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Route 1: Linux (Raspberry Pi), upstream's way
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#route-2-macos-with-python-can" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Route 2: macOS, with python-can
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Route 2: macOS, with python-can">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#several-programs-at-once-the-relay-macos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Several programs at once: the relay (macOS)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-to-try" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What to try
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#upstream-references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Upstream references
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="6-watching-the-bus">6. Watching the bus<a class="headerlink" href="#6-watching-the-bus" title="Permanent link">&para;</a></h1>
+<div class="admonition note">
+<p class="admonition-title">Tested on our bench, 2026-12-12 (macOS)</p>
+<p>We watched the bus on a Mac with a short Python script that opens ECU A's
+serial port and listens, the same way as the check in
+<a href="../ecu-bcd/#4-check-the-ecus-are-talking">step 4</a>. Every control we
+moved showed up; results are in "On our bench" below. The macOS
+<code>can.viewer</code> route and the relay are tested too; the Linux route is
+<strong>not yet tested</strong>.</p>
+</div>
+<p>ECU A is also a <strong>USB-to-CAN adapter</strong> (slcan). Through its USB port you
+can watch every frame the four ECUs send, like a vehicle CAN network.
+Watching only listens: it does not write to any ECU.</p>
+<p><em>Needs:</em> ECU A to D flashed (<a href="../ecu-a/">step 3</a>, <a href="../ecu-bcd/">step 4</a>).
+The pods (<a href="../expansions/">step 5</a>) are optional, but without them the
+values do not change.</p>
+<h2 id="who-sends-what">Who sends what<a class="headerlink" href="#who-sends-what" title="Permanent link">&para;</a></h2>
+<p>From the upstream firmware at our pinned commit (<code>6c1e19c</code>):
+<a href="https://github.com/ToyotaInfoTech/RAMN/blob/6c1e19c6c6c305c797cfe77217355483e165b131/firmware/RAMNV1/Core/Inc/ramn_vehicle_specific.h"><code>ramn_vehicle_specific.h</code></a>,
+<a href="https://github.com/ToyotaInfoTech/RAMN/blob/6c1e19c6c6c305c797cfe77217355483e165b131/firmware/RAMNV1/Core/Src/ramn_traffic_profiles.c"><code>ramn_traffic_profiles.c</code></a>. These are the 10
+IDs we counted in <a href="../ecu-bcd/#4-check-the-ecus-are-talking">step 4</a>.</p>
+<table>
+<thead>
+<tr>
+<th>ID (hex)</th>
+<th>Signal</th>
+<th>Sent by</th>
+<th>Pod control</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>024</code></td>
+<td>brake</td>
+<td>ECU C</td>
+<td>brake slider</td>
+</tr>
+<tr>
+<td><code>039</code></td>
+<td>accelerator</td>
+<td>ECU C</td>
+<td>accelerator slider</td>
+</tr>
+<tr>
+<td><code>062</code></td>
+<td>steering</td>
+<td>ECU B</td>
+<td>steering knob</td>
+</tr>
+<tr>
+<td><code>077</code></td>
+<td>shift</td>
+<td>ECU C</td>
+<td>joystick up / down</td>
+</tr>
+<tr>
+<td><code>098</code></td>
+<td>horn</td>
+<td>ECU C</td>
+<td>joystick centre press</td>
+</tr>
+<tr>
+<td><code>150</code></td>
+<td>lights command</td>
+<td>ECU B</td>
+<td>lighting switch (SW3)</td>
+</tr>
+<tr>
+<td><code>1A7</code></td>
+<td>turn indicators</td>
+<td>ECU C</td>
+<td>joystick left / right</td>
+</tr>
+<tr>
+<td><code>1B8</code></td>
+<td>engine key</td>
+<td>ECU D</td>
+<td>engine key (SW4)</td>
+</tr>
+<tr>
+<td><code>1BB</code></td>
+<td>lights status</td>
+<td>ECU D</td>
+<td>(D3 to D5)</td>
+</tr>
+<tr>
+<td><code>1D3</code></td>
+<td>side brake</td>
+<td>ECU B</td>
+<td>side brake switch</td>
+</tr>
+</tbody>
+</table>
+<p>Upstream says the first two data bytes carry the value, the next two are a
+message counter, and the last four a CRC32 of the first four.</p>
+<h3 id="on-our-bench">On our bench<a class="headerlink" href="#on-our-bench" title="Permanent link">&para;</a></h3>
+<p>Two recordings, 2026-12-12: 60 s with nothing touched, then 60 s while
+moving each control in turn. Values are data bytes 0 and 1 in hex, read
+with the firmware source at our <a href="https://github.com/ToyotaInfoTech/RAMN/tree/6c1e19c6c6c305c797cfe77217355483e165b131">pinned commit</a>.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>At rest</th>
+<th>While moving</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>024</code> brake</td>
+<td><code>00 00</code></td>
+<td>up to <code>0F FF</code></td>
+<td>12-bit slider value</td>
+</tr>
+<tr>
+<td><code>039</code> accelerator</td>
+<td><code>00 00</code></td>
+<td>up to <code>0D B9</code> (as far as we pushed)</td>
+<td>12-bit slider value</td>
+</tr>
+<tr>
+<td><code>062</code> steering</td>
+<td>about <code>07 E5</code>, jitters</td>
+<td><code>00 17</code> to <code>0F FF</code></td>
+<td>12-bit knob value, centre in the middle</td>
+</tr>
+<tr>
+<td><code>077</code> shift</td>
+<td><code>00 01</code></td>
+<td>byte 1: <code>02</code> up, <code>03</code> down, <code>04</code> right, <code>05</code> left, <code>06</code> centre press; byte 0 went <code>00</code> → <code>01</code> on up and back on down</td>
+<td>byte 1 = joystick position, byte 0 = gear</td>
+</tr>
+<tr>
+<td><code>098</code> horn</td>
+<td><code>00 FF</code></td>
+<td><code>01 FF</code> while the centre was pressed</td>
+<td>horn on / off</td>
+</tr>
+<tr>
+<td><code>1A7</code> turn indicators</td>
+<td><code>00 00</code></td>
+<td><code>01 00</code> right, <code>00 01</code> left (each press toggles)</td>
+<td>indicator state</td>
+</tr>
+<tr>
+<td><code>1D3</code> side brake</td>
+<td><code>00 00</code></td>
+<td><code>01 00</code> while on</td>
+<td>switch state</td>
+</tr>
+<tr>
+<td><code>150</code> lights command</td>
+<td><code>04 00</code></td>
+<td><code>02 00</code> while the side brake was on</td>
+<td>switch position (see below)</td>
+</tr>
+<tr>
+<td><code>1B8</code> engine key</td>
+<td><code>01 00</code></td>
+<td>no change</td>
+<td>key position 1 (SW4 not fitted)</td>
+</tr>
+<tr>
+<td><code>1BB</code> LED status (ECU D)</td>
+<td><code>38</code></td>
+<td>see below</td>
+<td>one bit per LED</td>
+</tr>
+</tbody>
+</table>
+<p><code>1BB</code> byte 0, from the firmware's LED list: <code>08</code> D3 tail lamp, <code>10</code> D4 low
+beam, <code>20</code> D5 high beam, <code>04</code> D8 side brake, <code>40</code> D1 left turn, <code>80</code> D2
+right turn (<code>01</code> D6 battery, <code>02</code> D7 check engine were not seen). What we
+saw:</p>
+<ul>
+<li><code>38</code> at rest: D3, D4 and D5 on.</li>
+<li><code>3C</code> with the brake slider up: D8 added.</li>
+<li><code>38</code> and <code>B8</code> alternating about once a second: D2 (right turn)
+  blinking. <code>78</code> once after a left press: D1 (left turn).</li>
+<li><code>0C</code> / <code>8C</code> while the side brake was on: D8, D3, and D2 still blinking.
+  D4 and D5 went off, because <code>150</code> changed to position 2 at that moment.</li>
+</ul>
+<p><strong>Why D3 to D5 are lit with no lighting switch.</strong> ECU B reports the
+lighting switch at position 4 (far right, high beam), and the firmware
+defines a missing (floating) switch as position 4. ECU D then lights tail
+lamp, low and high beam. So on a board without SW3 this is expected, not a
+fault.</p>
+<p>We have not checked why <code>150</code> moved to position 2 while the side brake was
+on. With SW3 missing, that input is not connected to anything.</p>
+<h2 id="route-1-linux-raspberry-pi-upstreams-way">Route 1: Linux (Raspberry Pi), upstream's way<a class="headerlink" href="#route-1-linux-raspberry-pi-upstreams-way" title="Permanent link">&para;</a></h2>
+<p>Linux has built-in CAN support (SocketCAN). <code>slcand</code> turns ECU A's serial
+port into a network interface <code>can0</code>.</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>can-utils
+sudo<span class="w"> </span>slcand<span class="w"> </span>-o<span class="w"> </span>-c<span class="w"> </span>/dev/ttyACM0<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>up<span class="w"> </span>can0
+</code></pre></div>
+<p>Use the port your system gave ECU A (<code>dmesg</code> shows it). If <code>can0</code> gives
+trouble, upstream suggests the name <code>slcan0</code> instead.</p>
+<p><strong>Latest frame per ID, changes highlighted:</strong></p>
+<div class="highlight"><pre><span></span><code>cansniffer<span class="w"> </span>-c<span class="w"> </span>can0
+</code></pre></div>
+<p><strong>Every frame</strong>, or one ID only (<code>ID:mask</code>):</p>
+<div class="highlight"><pre><span></span><code>candump<span class="w"> </span>can0
+candump<span class="w"> </span>can0,024:7ff
+</code></pre></div>
+<p><strong>Stop</strong> and free the serial port for other tools:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>killall<span class="w"> </span>-w<span class="w"> </span>slcand
+</code></pre></div>
+<p>Only one program can hold the serial port, but many can share <code>can0</code>.</p>
+<h2 id="route-2-macos-with-python-can">Route 2: macOS, with python-can<a class="headerlink" href="#route-2-macos-with-python-can" title="Permanent link">&para;</a></h2>
+<p>macOS has no SocketCAN, so <code>candump</code> does not exist there. python-can
+(already installed for <a href="../ecu-bcd/">step 4</a>) can open ECU A as an slcan
+adapter and show a live table, one line per ID:</p>
+<div class="highlight"><pre><span></span><code>python<span class="w"> </span>-m<span class="w"> </span>can.viewer<span class="w"> </span>-i<span class="w"> </span>slcan<span class="w"> </span>-c<span class="w"> </span>/dev/cu.usbmodemXXXX
+</code></pre></div>
+<p>Press <code>q</code> to quit. Close any other program using the port first.</p>
+<p><em>On our bench, 2026-12-12 (python-can 4.6.1, run from the conda env's
+<code>python</code>):</em> the table came up straight away with all 10 IDs and the same
+values as in "On our bench" above (e.g. <code>0x150  04 00 …</code>, <code>0x1BB  38 00 …</code>).
+<code>062</code>, <code>024</code> and <code>039</code> update about every 10 ms, the rest about every
+100 ms. No bitrate option was needed.</p>
+<h3 id="several-programs-at-once-the-relay-macos">Several programs at once: the relay (macOS)<a class="headerlink" href="#several-programs-at-once-the-relay-macos" title="Permanent link">&para;</a></h3>
+<p>On Linux, <code>slcand</code> lets many programs share ECU A. On macOS only one
+program can hold the serial port, so we wrote a small relay:
+<a href="../tools/ramn_relay.py"><code>ramn_relay.py</code></a>. It opens the port once and serves
+the frames on your own computer with the <strong>socketcand</strong> protocol (an
+existing "CAN over TCP" text protocol), which python-can can read.</p>
+<div class="highlight"><pre><span></span><code>python<span class="w"> </span>ramn_relay.py<span class="w"> </span>/dev/cu.usbmodemXXXX
+</code></pre></div>
+<p>Wait for the line starting <code>LISTEN-ONLY relay:</code>, then in other terminals
+start up to four clients, for example:</p>
+<div class="highlight"><pre><span></span><code>python<span class="w"> </span>-m<span class="w"> </span>can.viewer<span class="w"> </span>-i<span class="w"> </span>socketcand<span class="w"> </span>-c<span class="w"> </span>can0<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--bus-kwargs<span class="w"> </span><span class="nv">host</span><span class="o">=</span><span class="m">127</span>.0.0.1<span class="w"> </span><span class="nv">port</span><span class="o">=</span><span class="m">29536</span><span class="w"> </span><span class="m">2</span>&gt;/dev/null
+</code></pre></div>
+<p><code>2&gt;/dev/null</code> hides python-can's "Got incomplete message" warnings, which
+are harmless (a frame split across two network reads) but scribble over the
+table. In a script, use
+<code>can.Bus(interface="socketcand", host="127.0.0.1", port=29536, channel="can0")</code>.
+Stop the relay with Ctrl-C.</p>
+<div class="admonition warning">
+<p class="admonition-title">Keep it local and listen-only</p>
+<p>socketcand has no password and no encryption: anyone who can reach the
+port can read the bus. The relay therefore listens on <code>127.0.0.1</code> only
+and refuses <code>0.0.0.0</code> unless you add <code>--allow-any</code>; don't, on a shared
+or public network. It is <strong>listen-only</strong>: it never writes to the RAMN
+bus, and throws away anything a client sends. A relay that could also
+<em>send</em> would let anyone who reaches it inject frames, including
+diagnostic commands, into the ECUs.</p>
+</div>
+<p><em>On our bench, 2026-12-12 (macOS, python-can 4.6.1):</em> four clients at once
+each received every frame (about 1,480 in 4 s, all 10 IDs); a fifth was
+refused; a garbage handshake was dropped; a brake frame sent by a client
+never reached the bus (<code>024</code> stayed <code>00 00</code>); <code>can.viewer</code> worked through
+it as above. A client started before the relay was listening gave up after
+10 s, hence "wait for the line".</p>
+<h2 id="what-to-try">What to try<a class="headerlink" href="#what-to-try" title="Permanent link">&para;</a></h2>
+<p>For each control from <a href="../expansions/#4-first-power-with-pods">step 5</a>,
+watch its ID and write down which byte changes:</p>
+<ol>
+<li>Brake and accelerator sliders: <code>024</code>, <code>039</code>.</li>
+<li>Steering knob: <code>062</code>.</li>
+<li>Side brake: <code>1D3</code>.</li>
+<li>Joystick up / down, centre, left / right: <code>077</code>, <code>098</code>, <code>1A7</code>.</li>
+<li>Lighting: watch <code>150</code> and <code>1BB</code>. On a board without SW3 expect <code>150</code>
+   at position 4 and D3 to D5 lit (see above).</li>
+</ol>
+<h2 id="upstream-references">Upstream references<a class="headerlink" href="#upstream-references" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Upstream quickstart, "Starting slcand", "Observing CAN Traffic with
+  Cansniffer" and "Dumping CAN Traffic":
+  <a href="https://ramn.readthedocs.io/en/latest/quickstart.html">https://ramn.readthedocs.io/en/latest/quickstart.html</a></li>
+<li>Upstream CAN tutorial (slcan, SocketCAN, bitrates):
+  <a href="https://ramn.readthedocs.io/en/latest/userguide/can_tutorial.html">https://ramn.readthedocs.io/en/latest/userguide/can_tutorial.html</a></li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../expansions/" class="md-footer__link md-footer__link--prev" aria-label="Previous: 5. Expansion boards">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                5. Expansion boards
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../troubleshooting/" class="md-footer__link md-footer__link--next" aria-label="Next: Troubleshooting">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Troubleshooting
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Text and photos: CC BY 4.0, Kangwon Lee. Code: MIT. Unofficial; not affiliated with Toyota Motor Corporation.
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.footer", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
