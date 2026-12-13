@@ -1,5 +1,6 @@
 site_name: RAMN bench notes
 site_description: Unofficial, tested-as-we-go notes for bringing up a RAMN board
+site_url: https://kwlee2025cpp.github.io/ramn-guide/
 repo_url: https://github.com/kwlee2025cpp/ramn-guide
 copyright: >-
   Text and photos: CC BY 4.0, Kangwon Lee. Code: MIT.
