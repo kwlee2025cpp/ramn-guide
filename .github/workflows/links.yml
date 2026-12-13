@@ -43,6 +43,7 @@ jobs:
             ${{ steps.mode.outputs.extra }}
             --root-dir ${{ github.workspace }}/check
             --include-fragments
+            --index-files index.html
             --exclude fonts.gstatic.com
             --exclude fonts.googleapis.com
             --no-progress
