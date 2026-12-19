@@ -74,6 +74,8 @@ retries, then slower ones, plus a fault record. That is not part of this demo.
 
 Questions to ask when you review a rewrite, of software or of a component
 under it. Items from our port, each marked with how far it is checked.
+The questions apply to any CAN ECU; the C and Rust answers below are
+ours.
 
 - **Bus-off recovery.** C: off. Rust: on (driver default).
   *Measured.*
