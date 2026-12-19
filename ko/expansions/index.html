@@ -1,0 +1,1275 @@
+
+<!doctype html>
+<html lang="ko" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="RAMN 보드를 직접 해 보며 정리한 비공식 실습 노트">
+      
+      
+      
+        <link rel="canonical" href="https://kwlee2025cpp.github.io/ramn-guide/ko/expansions/">
+      
+      
+        <link rel="prev" href="../ecu-bcd/">
+      
+      
+        <link rel="next" href="../watching-bus/">
+      
+      
+        
+          <link rel="alternate" href="../../expansions/" hreflang="en">
+        
+          <link rel="alternate" href="./" hreflang="ko">
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>5. 확장 보드 - RAMN 실습 노트</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#5" class="md-skip">
+          콘텐츠로 이동
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="상단/헤더">
+    <a href="../" title="RAMN 실습 노트" class="md-header__button md-logo" aria-label="RAMN 실습 노트" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            RAMN 실습 노트
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              5. 확장 보드
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="언어설정">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="../../expansions/" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="./" hreflang="ko" class="md-select__link">
+              한국어
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="검색" placeholder="검색" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="검색">
+        
+        <button type="reset" class="md-search__icon md-icon" title="지우기" aria-label="지우기" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            검색 초기화
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/kwlee2025cpp/ramn-guide" title="저장소로 이동" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="네비게이션" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../" title="RAMN 실습 노트" class="md-nav__button md-logo" aria-label="RAMN 실습 노트" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    RAMN 실습 노트
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/kwlee2025cpp/ramn-guide" title="저장소로 이동" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    홈
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    첫 구동
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    첫 구동
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../hardware/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. 구성품
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../first-power/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. 첫 전원 연결
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ecu-a/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. ECU A 플래싱 (USB)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ecu-bcd/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. ECU B, C, D 플래싱 (CAN)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. 확장 보드
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. 확장 보드
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="목차">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      목차
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#ecu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        어느 포드를 어느 ECU에
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        시작 전에
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. 패널에서 포드 분리하기
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. 화면을 포드에 다시 꽂기 (뺐던 경우)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-attach-each-pod" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. 포드 장착
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-first-power-with-pods" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. 포드 장착 후 첫 전원 연결
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        업스트림 참고 문서
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../watching-bus/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. CAN 버스 모니터링
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../demo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rust 데모
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    문제 해결
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../log/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    작업 기록
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../credits/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    기여자
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="목차">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      목차
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#ecu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        어느 포드를 어느 ECU에
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        시작 전에
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. 패널에서 포드 분리하기
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. 화면을 포드에 다시 꽂기 (뺐던 경우)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-attach-each-pod" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. 포드 장착
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-first-power-with-pods" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. 포드 장착 후 첫 전원 연결
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        업스트림 참고 문서
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="5">5. 확장 보드<a class="headerlink" href="#5" title="Permanent link">&para;</a></h1>
+<div class="admonition note">
+<p class="admonition-title">우리 보드에서 테스트, 2026-12-12</p>
+<p>네 절 모두 보드 한 대로 진행했고, 저희 결과는 "우리 보드에서"로
+표시했습니다. 우리 보드에는 부품 두 개(CHASSIS 조명 스위치 SW3, BODY
+시동 키 SW4)가 미실장이라 이 두 스위치는 테스트하지 못했습니다.
+업스트림과 다른 내용이 있으면 업스트림을 따르시고 알려 주세요.</p>
+</div>
+<p>확장 보드("포드")는 화면, 노브, 슬라이더, 키, LED 같은 조작부를 더해
+줍니다. 플래싱이나 CAN 작업에는 <strong>필요 없습니다</strong>. 확장 보드가 없어도
+보드는 동작하고 CAN 통신도 합니다.</p>
+<h2 id="ecu">어느 포드를 어느 ECU에<a class="headerlink" href="#ecu" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>ECU</th>
+<th>포드</th>
+<th>조작부</th>
+<th>장착 방향</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td><strong>Screens</strong></td>
+<td>디스플레이</td>
+<td>세워서</td>
+</tr>
+<tr>
+<td>B</td>
+<td><strong>Chassis</strong></td>
+<td>조향 노브, 주차 브레이크 스위치, 조명 스위치</td>
+<td>눕혀서</td>
+</tr>
+<tr>
+<td>C</td>
+<td><strong>Powertrain</strong></td>
+<td>브레이크·가속 슬라이더, 변속 조이스틱</td>
+<td>눕혀서</td>
+</tr>
+<tr>
+<td>D</td>
+<td><strong>Body</strong></td>
+<td>시동 키, 계기판 LED 8개</td>
+<td>눕혀서</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_1">시작 전에<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<ul>
+<li>ECU A~D가 모두 플래싱되어 있어야 합니다(<a href="../ecu-a/">3단계</a>,
+  <a href="../ecu-bcd/">4단계</a>).</li>
+<li><strong>USB 케이블을 뽑으세요.</strong> 포드는 전원이 꺼진 상태에서만 꽂고 빼세요.</li>
+<li>먼저 접지된 금속을 만지고, 보드는 가장자리를 잡으세요
+  (<a href="../hardware/#handling">1단계의 취급 요령</a>).</li>
+</ul>
+<h2 id="1">1. 패널에서 포드 분리하기<a class="headerlink" href="#1" title="Permanent link">&para;</a></h2>
+<p><img alt="자르는 위치와 순서" src="../../img/panel-cuts.svg" /></p>
+<p><em>RAMN 하드웨어 설계 파일을 바탕으로 그린 그림, © Toyota Motor Corporation,
+<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ko">CC BY-SA 4.0</a>.</em></p>
+<p><em>업스트림 패널 거버(<code>hardware/orders/pods_panel</code>)로 그렸습니다. 부품
+면이 위, 반원 모양 BODY가 왼쪽입니다. 자르기 전에 내 패널과 같은지
+확인하세요.</em></p>
+<p>패널에는 <strong>구멍이 줄지어 뚫린 연결부(탭, "마우스 바이트", 회색 점)가
+14개</strong> 있습니다. 포드마다 위·아래 레일에 하나씩, 이웃한 포드 사이에는
+짧은 브리지가 있습니다. <strong>왼쪽부터 틈 하나씩</strong> 작업하세요. 레일은 틀일
+뿐이니 먼저 자르세요. 그러면 니퍼가 브리지에 닿을 공간이 생깁니다.</p>
+<table>
+<thead>
+<tr>
+<th>순서</th>
+<th>대상</th>
+<th>방법</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1, 2</td>
+<td>BODY / CHASSIS 사이 틈의 위·아래 레일</td>
+<td>바깥 가장자리에서 니퍼를 눕혀 곧게 자름</td>
+</tr>
+<tr>
+<td>3</td>
+<td>BODY / CHASSIS 브리지</td>
+<td>방금 연 틈으로 접근, BODY 분리</td>
+</tr>
+<tr>
+<td>4, 5, 6</td>
+<td>CHASSIS / SCREENS 틈에서 같은 순서</td>
+<td></td>
+</tr>
+<tr>
+<td>7, 8, 9</td>
+<td>SCREENS / POWERTRAIN 틈에서 같은 순서</td>
+<td></td>
+</tr>
+<tr>
+<td>10~17</td>
+<td>분리된 조각마다 남은 레일 탭</td>
+<td>이제 쉬움. 틈에서 자르고 다듬기</td>
+</tr>
+</tbody>
+</table>
+<p><em>2026-12-12 우리 보드에서 테스트: 큰 니퍼로 이 방법을 써서 포드 4개를 모두
+분리했고, 모든 탭이 구멍 줄을 따라 깨끗하게 떨어졌습니다.</em> (처음 계획처럼
+레일을 그대로 두고 브리지부터 자르려 하자 니퍼 손잡이가 레일에 걸려
+실패했습니다.)</p>
+<ul>
+<li><strong>CHASSIS:</strong> 은색 주차 브레이크 슬라이드 스위치(SW2)가 3번 브리지 옆
+  가장자리 밖으로 튀어나와 있습니다. 니퍼 날은 브리지의 BODY 쪽 절반에
+  대세요.</li>
+<li><strong>헤더 아래의 탭은 자르지 말고 꺾기.</strong> 일부 포드는 26핀 헤더가 가장자리
+  밖으로 나와 탭 바로 위를 덮고 있어서 니퍼 날을 넣을 수 없습니다. 패널
+  설계 파일 기준으로 BODY의 위쪽 레일 탭(10번), CHASSIS의 위쪽 레일 탭,
+  POWERTRAIN의 9번 브리지 쪽 가장자리가 그렇습니다. 그 탭이 조각을 붙잡고
+  있는 <strong>마지막</strong> 탭일 때만 꺾으세요. 포드를 평평하게 놓고 탭 옆(헤더가
+  아닌 기판)을 눌러 고정한 뒤, 헤더 반대쪽인 <strong>아래로</strong> 천천히 꺾어 구멍
+  줄을 따라 부러지게 합니다. 헤더 쪽(위)으로는 절대 꺾지 마세요.
+  <em>2026-12-12 BODY에서 테스트: 구멍 줄을 따라 깨끗하게 분리됨.</em></li>
+<li>그다음 <strong>헤더 아래 가장자리를 확인</strong>하세요. 남은 돌기가 있으면 포드가
+  메인 보드에 끝까지 꽂히지 않을 수 있습니다.</li>
+<li><strong>공구:</strong> 니퍼(전자용 정밀 니퍼나 일반 니퍼). 포드를 구부려서 떼어 내지
+  <strong>마세요.</strong> 가위나 손톱깎이도 쓰지 마세요. 누르거나
+  구부리는 힘 때문에 포드 가장자리 근처가 깨질 수 있습니다.</li>
+<li><strong>포드에서 떨어진 곳을 자르세요:</strong> 브리지는 가운데를, 레일 탭은 레일과
+  포드 사이 3 mm 틈을 자릅니다. 날 끝 쪽으로 천천히 오므리세요.</li>
+<li><strong>SCREENS:</strong> ㄱ자 핀 헤더가 CHASSIS 쪽, 6번 브리지 위로 튀어나와
+  있습니다. 6번은 CHASSIS 쪽으로 조금 치우쳐 자르고, 날이 핀에 닿지 않게
+  하세요.</li>
+<li><strong>그다음</strong> 각 포드에 남은 돌기를 구멍 줄까지 조금씩 잘라 내고, 작은
+  줄이나 고운 사포(#400 이상)로 평평하게 다듬으세요.</li>
+<li><strong>작업 장소 (예: 집):</strong> 젖은 키친타월을 깐 종이 상자나 얕은 쟁반 안.
+  튀는 조각과 가루를 받아 줍니다. 비닐봉지는 정전기가 생기므로 피하세요.</li>
+<li>다른 손으로 날 위를 가볍게 감싸고(조각이 튈 수 있음) 보안경이나 안경을
+  쓰세요. 유리섬유 가루로 손이 가려울 수 있으니 장갑을 끼면 좋습니다.
+  끝나면 젖은 키친타월로 닦아 내고(입으로 불지 말 것), 접어서 버린 뒤
+  손을 씻으세요.</li>
+<li>줄질과 사포질에서 가장 고운 가루가 나옵니다. 젖은 키친타월 위에서
+  가볍게 하고, 가루를 들이마시지 마세요(마스크가 있으면 좋습니다). 음식과
+  어린이는 작업 자리에서 멀리 두세요.</li>
+</ul>
+<h2 id="2">2. 화면을 포드에 다시 꽂기 (뺐던 경우)<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
+<p>Screens 포드에는 소켓이 <strong>네 개</strong>(J2~J5) 있습니다. 화면은 <strong>맨 위 J5</strong>에
+꽂습니다. 라벨은 <code>LIT | CCS | DC | RST | TCS | SI | SO | SCK | GND | 3V3 |
+VIN</code> 입니다. 업스트림은 J5에서만 화면을 테스트했습니다.</p>
+<ul>
+<li>라벨을 맞추세요. 화면의 <strong>Vin</strong> 핀은 <strong>VIN</strong>에, <strong>Lite</strong>는 <strong>LIT</strong>에.</li>
+<li>J5 바로 아래 J4는 비슷하게 생겼지만 쓰지 마세요.</li>
+<li>유리는 깨지기 쉽습니다. 유리가 아니라 기판 가장자리를 누르세요.</li>
+<li>누를 때 Screens 포드를 뒤에서 받치거나, 포드를 먼저 빼고 꽂으세요.
+  그렇지 않으면 미는 힘에 포드가 젖혀져 핀이 휩니다.</li>
+</ul>
+<p><strong>우리 보드에서:</strong> 라벨을 맞추니 화면의 양 끝 핀(Lite, Vin)이 J5의 양 끝
+구멍에 들어갔고, 유리는 바깥쪽(포드의 인쇄 라벨과 같은 면)을 향했습니다.
+보호 필름은 작업이 끝날 때까지 붙여 두세요.</p>
+<p><img alt="J5에 꽂은 화면: 왼쪽 끝 Lite, 오른쪽 끝 Vin" src="../../img/bench/screen-in-j5.jpg" width="600" /></p>
+<h2 id="3-attach-each-pod">3. 포드 장착<a class="headerlink" href="#3-attach-each-pod" title="Permanent link">&para;</a></h2>
+<p>모든 ECU의 소켓은 26핀(13핀 2줄)으로 같지만, 보드 위 위치에 따라 방향이
+다릅니다.</p>
+<ol>
+<li>메인 보드 소켓에서 <strong>1번 핀</strong>을 찾으세요. <strong>사각 패드</strong>이고
+   <code>3V3_ECU</code> 라벨이 있습니다. 2번 핀은 +5V, 4번 핀은 GND입니다.</li>
+<li>포드 핀을 소켓에 맞추세요. <strong>두 줄의 양 끝을 모두 확인하세요.</strong>
+   한 칸 밀려 꽂는 실수를 특히 조심해야 합니다. 그래도 들어가지만 5 V가
+   엉뚱한 핀에 걸립니다.</li>
+<li>메인 보드 아래를 받치고, 곧게, 고르게 누르세요.</li>
+<li>전원을 넣기 전에 업스트림의 조립 사진과 ECU별 소켓 그림(아래 링크)과
+   비교하세요.</li>
+</ol>
+<p><strong>우리 보드에서:</strong></p>
+<ul>
+<li>BODY, CHASSIS, POWERTRAIN은 부품 면이 위로 오고, 보드 가장자리 밖으로
+  나오게 눕혀 꽂습니다. SCREENS는 인쇄 면이 보드 가운데를 향하게 세워
+  꽂습니다.</li>
+<li>눕혀 꽂는 포드와 소켓 사이에 금색 핀이 살짝(약 2 mm) 보입니다. 세 포드
+  모두 같았으므로 커넥터가 원래 이 높이로 맞물리는 것이고, 덜 꽂힌 것이
+  아닙니다. 중요한 것은 그 틈이 <strong>양 끝에서 같은 높이</strong>인지입니다.</li>
+<li>눕혀 꽂는 포드에는 스탠드오프(지지대)가 없습니다. 처지면 다시 수평으로
+  밀어 올리고, 바깥쪽 끝을 받쳐 두세요(접은 판지면 충분). 포드 무게로
+  핀이 비틀리지 않게 하기 위해서입니다.</li>
+<li>누르기 전에 포드마다 사진을 찍어, 핀 줄의 양 끝이 소켓의 양 끝과
+  맞는지 확인했습니다.</li>
+</ul>
+<p><img alt="누르기 전 ECU D 소켓 위에 맞춘 BODY" src="../../img/bench/body-over-ecu-d.jpg" width="600" /></p>
+<p><img alt="옆에서 본 모습: 커넥터 전체에서 같은 높이로 보이는 금색 핀(화살표: 양 끝 높이가 같음)" src="../../img/bench/body-gap-side.jpg" width="600" /></p>
+<h2 id="4-first-power-with-pods">4. 포드 장착 후 첫 전원 연결<a class="headerlink" href="#4-first-power-with-pods" title="Permanent link">&para;</a></h2>
+<p><a href="../first-power/">2단계</a>처럼 먼저 휴대폰 충전기로 전원을 넣으세요. 그다음
+업스트림의 "Trying Out Controls"를 따라 합니다. ECU A 화면 아래쪽에 각
+조작부의 상태가 표시됩니다. 하나씩 움직이며 값이 바뀌는지 확인하세요.</p>
+<p>Body 포드(ECU D)의 LED (업스트림 기준):</p>
+<table>
+<thead>
+<tr>
+<th>LED</th>
+<th>의미</th>
+<th>확인 방법</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D1 / D2</td>
+<td>왼쪽 / 오른쪽 방향지시등</td>
+<td>조이스틱 왼쪽 / 오른쪽 (ECU C)</td>
+</tr>
+<tr>
+<td>D3, D4, D5</td>
+<td>미등(차폭등), 하향등, 상향등</td>
+<td>조명 스위치 (ECU B)</td>
+</tr>
+<tr>
+<td>D6</td>
+<td>배터리 경고등</td>
+<td>시동 키 ACC 또는 IGN</td>
+</tr>
+<tr>
+<td>D7</td>
+<td>엔진 경고등</td>
+<td>자율주행 모드 관련, 업스트림 참고</td>
+</tr>
+<tr>
+<td>D8</td>
+<td>주차 브레이크</td>
+<td>주차 브레이크 스위치 또는 브레이크 슬라이더</td>
+</tr>
+</tbody>
+</table>
+<p>배터리 경고등과 엔진 경고등이 켜져도 보드 고장이 아닙니다. 조향 노브를
+가운데에 두었는데 화면에 <code>STEER 0%</code> 가 나오지 않으면, ECU B 펌웨어가
+가변저항 종류와 맞지 않는 것입니다(업스트림 참고).</p>
+<p>노브 캡은 빠질 수 있으니 잃어버리지 않게 주의하세요.</p>
+<p><strong>우리 보드에서</strong> (휴대폰 충전기, 포드 4개): 화면이 바로 켜져 글자가
+흘러내리는 애니메이션과 <code>STEER BRAKE ACCEL HB</code> 상태 줄이 나왔습니다.
+실장된 조작부는 모두 값이 바뀌었습니다.</p>
+<p><img alt="포드 4개 장착 후 첫 전원 연결: 화면 동작, BODY LED 켜짐" src="../../img/bench/first-power.jpg" width="600" /></p>
+<table>
+<thead>
+<tr>
+<th>조작부</th>
+<th>포드 (ECU)</th>
+<th>결과</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>가속 슬라이더</td>
+<td>POWERTRAIN (C)</td>
+<td>ACCEL 100% → 45% → 0%</td>
+</tr>
+<tr>
+<td>브레이크 슬라이더</td>
+<td>POWERTRAIN (C)</td>
+<td>BRAKE 100% → 63% → 0%, 0%에서 D8 꺼짐</td>
+</tr>
+<tr>
+<td>조향 노브</td>
+<td>CHASSIS (B)</td>
+<td>STEER L 98% → R 100%</td>
+</tr>
+<tr>
+<td>주차 브레이크 스위치</td>
+<td>CHASSIS (B)</td>
+<td>브레이크 슬라이더가 0%여도 D8 다시 켜짐</td>
+</tr>
+<tr>
+<td>조이스틱</td>
+<td>POWERTRAIN (C)</td>
+<td>위 / 아래로 밀면 ACCEL 옆에 <code>UP</code> / <code>DW</code>, 오른쪽 / 왼쪽은 ECU A 화면 전환(오른쪽에서 <code>CAN RX MONITOR</code> 화면: CAN ID와 데이터 바이트), 가운데를 누르면 <code>MD</code>, D2(오른쪽 방향지시등) 켜짐 확인</td>
+</tr>
+</tbody>
+</table>
+<p>각 값은 CAN으로 다른 ECU(ECU A 화면, ECU D LED)에 전달되므로, ECU 4개
+사이의 버스가 동작한다는 것도 함께 확인됩니다.</p>
+<p><img alt="조이스틱 오른쪽: ECU A의 CAN RX MONITOR 화면" src="../../img/bench/can-rx-monitor.jpg" width="600" /></p>
+<p>테스트하지 못함: 조명 스위치와 시동 키(우리 보드에 SW3, SW4 미실장).
+SW3가 없는 상태에서 D3, D4, D5는 전원을 넣자마자 켜져 있었습니다. 이것이
+정상입니다. 펌웨어는 조명 스위치가 없으면 상향등 위치로 읽습니다
+(<a href="../watching-bus/">6단계</a>). 버스에서는 조이스틱을 왼쪽으로 민 뒤 ECU D가
+D1(왼쪽 방향지시등)을 켰다고 보고했습니다.</p>
+<h2 id="_2">업스트림 참고 문서<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="https://ramn.readthedocs.io/en/latest/quickstart.html">Quick start: Adding Expansions, Trying Out Controls</a></li>
+<li><a href="https://ramn.readthedocs.io/en/latest/hardware/expansions.html">Expansion port: 핀 배치와 ECU별 방향</a></li>
+<li><a href="https://ramn.readthedocs.io/en/latest/hardware/screens.html">Screens</a>,
+  <a href="https://ramn.readthedocs.io/en/latest/hardware/chassis.html">Chassis</a>,
+  <a href="https://ramn.readthedocs.io/en/latest/hardware/powertrain.html">Powertrain</a>,
+  <a href="https://ramn.readthedocs.io/en/latest/hardware/body.html">Body</a></li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="하단/푸터" >
+        
+          
+          <a href="../ecu-bcd/" class="md-footer__link md-footer__link--prev" aria-label="이전: 4. ECU B, C, D 플래싱 (CAN)">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                이전
+              </span>
+              <div class="md-ellipsis">
+                4. ECU B, C, D 플래싱 (CAN)
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../watching-bus/" class="md-footer__link md-footer__link--next" aria-label="다음: 6. CAN 버스 모니터링">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                다음
+              </span>
+              <div class="md-ellipsis">
+                6. CAN 버스 모니터링
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Text and photos: CC BY 4.0, Kangwon Lee. Code: MIT. Unofficial; not affiliated with Toyota Motor Corporation.
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.footer", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\ud074\ub9bd\ubcf4\ub4dc\uc5d0 \ubcf5\uc0ac\ub428", "clipboard.copy": "\ud074\ub9bd\ubcf4\ub4dc\ub85c \ubcf5\uc0ac", "search.result.more.one": "\uc774 \ubb38\uc11c\uc5d0\uc11c 1\uac1c\uc758 \uac80\uc0c9 \uacb0\uacfc \ub354 \ubcf4\uae30", "search.result.more.other": "\uc774 \ubb38\uc11c\uc5d0\uc11c #\uac1c\uc758 \uac80\uc0c9 \uacb0\uacfc \ub354 \ubcf4\uae30", "search.result.none": "\uac80\uc0c9\uc5b4\uc640 \uc77c\uce58\ud558\ub294 \ubb38\uc11c\uac00 \uc5c6\uc2b5\ub2c8\ub2e4", "search.result.one": "1\uac1c\uc758 \uc77c\uce58\ud558\ub294 \ubb38\uc11c", "search.result.other": "#\uac1c\uc758 \uc77c\uce58\ud558\ub294 \ubb38\uc11c", "search.result.placeholder": "\uac80\uc0c9\uc5b4\ub97c \uc785\ub825\ud558\uc138\uc694", "search.result.term.missing": "\ud3ec\ud568\ub418\uc9c0 \uc54a\uc740 \uac80\uc0c9\uc5b4", "select.version": "\ubc84\uc804 \uc120\ud0dd"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

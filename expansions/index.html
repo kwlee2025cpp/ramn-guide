@@ -1,0 +1,1279 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Unofficial, tested-as-we-go notes for bringing up a RAMN board">
+      
+      
+      
+        <link rel="canonical" href="https://kwlee2025cpp.github.io/ramn-guide/expansions/">
+      
+      
+        <link rel="prev" href="../ecu-bcd/">
+      
+      
+        <link rel="next" href="../watching-bus/">
+      
+      
+        
+          <link rel="alternate" href="./" hreflang="en">
+        
+          <link rel="alternate" href="../ko/expansions/" hreflang="ko">
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>5. Expansion boards - RAMN bench notes</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#5-expansion-boards" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="RAMN bench notes" class="md-header__button md-logo" aria-label="RAMN bench notes" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            RAMN bench notes
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              5. Expansion boards
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Select language">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="./" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../ko/expansions/" hreflang="ko" class="md-select__link">
+              한국어
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/kwlee2025cpp/ramn-guide" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="RAMN bench notes" class="md-nav__button md-logo" aria-label="RAMN bench notes" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    RAMN bench notes
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/kwlee2025cpp/ramn-guide" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bring-up
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Bring-up
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../hardware/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. What's in the box
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../first-power/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. First power
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ecu-a/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Flash ECU A (USB)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ecu-bcd/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Flash ECU B, C, D (CAN)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Expansion boards
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Expansion boards
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#which-pod-goes-on-which-ecu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Which pod goes on which ECU
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#before-you-start" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Before you start
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-free-the-pods-from-the-panel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Free the pods from the panel
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-put-the-screen-back-on-its-pod-if-it-was-removed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Put the screen back on its pod (if it was removed)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-attach-each-pod" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Attach each pod
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-first-power-with-pods" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. First power with pods
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#upstream-references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Upstream references
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../watching-bus/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Watching the bus
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../demo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rust demo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Troubleshooting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../log/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bench log
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../credits/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Credits
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#which-pod-goes-on-which-ecu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Which pod goes on which ECU
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#before-you-start" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Before you start
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-free-the-pods-from-the-panel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Free the pods from the panel
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-put-the-screen-back-on-its-pod-if-it-was-removed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Put the screen back on its pod (if it was removed)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-attach-each-pod" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Attach each pod
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-first-power-with-pods" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. First power with pods
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#upstream-references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Upstream references
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="5-expansion-boards">5. Expansion boards<a class="headerlink" href="#5-expansion-boards" title="Permanent link">&para;</a></h1>
+<div class="admonition note">
+<p class="admonition-title">Tested on our bench, 2026-12-12</p>
+<p>All four sections were done on one board, with the result notes marked
+"On our bench". Our board had two parts not fitted (the CHASSIS lighting
+switch SW3 and the BODY engine key SW4), so those two controls are not
+tested. If anything here disagrees with upstream, trust upstream and
+tell us.</p>
+</div>
+<p>The expansion boards ("pods") add the controls: screen, knobs, sliders, key,
+LEDs. They are <strong>not needed</strong> for flashing or for CAN work; the board runs
+and talks on CAN without them.</p>
+<h2 id="which-pod-goes-on-which-ecu">Which pod goes on which ECU<a class="headerlink" href="#which-pod-goes-on-which-ecu" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>ECU</th>
+<th>Pod</th>
+<th>Controls</th>
+<th>Sits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td><strong>Screens</strong></td>
+<td>display</td>
+<td>upright</td>
+</tr>
+<tr>
+<td>B</td>
+<td><strong>Chassis</strong></td>
+<td>steering knob, side brake, lighting switch</td>
+<td>flat</td>
+</tr>
+<tr>
+<td>C</td>
+<td><strong>Powertrain</strong></td>
+<td>brake and accelerator sliders, shift joystick</td>
+<td>flat</td>
+</tr>
+<tr>
+<td>D</td>
+<td><strong>Body</strong></td>
+<td>engine key, 8 dashboard LEDs</td>
+<td>flat</td>
+</tr>
+</tbody>
+</table>
+<h2 id="before-you-start">Before you start<a class="headerlink" href="#before-you-start" title="Permanent link">&para;</a></h2>
+<ul>
+<li>ECU A to D should already be flashed (<a href="../ecu-a/">step 3</a>,
+  <a href="../ecu-bcd/">step 4</a>).</li>
+<li><strong>Unplug the USB cable.</strong> Attach and remove pods only with the board
+  unpowered.</li>
+<li>Touch something grounded first; hold boards by the edges
+  (<a href="../hardware/#handling">Handling</a>).</li>
+</ul>
+<h2 id="1-free-the-pods-from-the-panel">1. Free the pods from the panel<a class="headerlink" href="#1-free-the-pods-from-the-panel" title="Permanent link">&para;</a></h2>
+<p><img alt="Where to cut, in order" src="../img/panel-cuts.svg" /></p>
+<p><em>Drawing adapted from the RAMN hardware design files, © Toyota Motor
+Corporation, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</em></p>
+<p><em>Drawn from upstream's panel Gerbers (<code>hardware/orders/pods_panel</code>),
+component side up, half-round BODY on the left. Check it matches your panel
+before cutting.</em></p>
+<p>The panel has <strong>14 perforated tabs</strong> ("mouse-bites", the grey dots): one to
+the top rail and one to the bottom rail for each pod, and a short bridge
+between neighbouring pods. Work <strong>one gap at a time from the left</strong>. The rails are only the frame,
+so cut them first: that opens room for the cutter to reach the bridge.</p>
+<table>
+<thead>
+<tr>
+<th>Cuts</th>
+<th>What</th>
+<th>How</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1, 2</td>
+<td>top and bottom rail, in the BODY / CHASSIS gap</td>
+<td>straight across, cutter flat, from the outside edge</td>
+</tr>
+<tr>
+<td>3</td>
+<td>bridge BODY / CHASSIS</td>
+<td>through the opening you just made; BODY comes away</td>
+</tr>
+<tr>
+<td>4, 5, 6</td>
+<td>same for the CHASSIS / SCREENS gap</td>
+<td></td>
+</tr>
+<tr>
+<td>7, 8, 9</td>
+<td>same for the SCREENS / POWERTRAIN gap</td>
+<td></td>
+</tr>
+<tr>
+<td>10 to 17</td>
+<td>the rail joints on each loose piece</td>
+<td>easy now; cut in the gap, then trim</td>
+</tr>
+</tbody>
+</table>
+<p><em>Tested on our bench, 2026-12-12: all four pods freed this way with a
+large diagonal cutter; every joint broke cleanly along its hole line.</em> (Our first plan,
+cutting the bridge with the rails still on, did not work: the cutter's
+handles hit the rail.)</p>
+<ul>
+<li><strong>CHASSIS:</strong> its silver hand-brake slide switch (SW2) overhangs the edge
+  next to bridge 3. Keep the jaws on the BODY half of that bridge.</li>
+<li><strong>Joints under a header: snap, don't cut.</strong> On some pods the 26-pin header
+  overhangs the edge right above a joint, so the cutter cannot get a jaw
+  on top. Per the panel design files: BODY's top rail joint (cut 10),
+  CHASSIS's top rail joint, and POWERTRAIN's edge at bridge 9. Do this only
+  when that is the <strong>last</strong> joint holding the piece: lay the pod flat,
+  press it down next to the joint (not on the header), and bend the strip
+  <strong>downward</strong>, away from the header, slowly, until it cracks along the hole
+  line. Never bend upward into the header. <em>Tested on BODY, 2026-12-12: it
+  broke cleanly along the holes.</em></li>
+<li><strong>Check the edge under the header</strong> afterwards: a leftover nub there can
+  stop the pod seating fully on the main board.</li>
+<li><strong>Tool:</strong> a flush cutter or diagonal cutter (Korean shops: 니퍼). <strong>Do
+  not</strong> snap pods out by bending, and do not use scissors or a nail clipper:
+  the squeeze or bend can crack the pod near its edge.</li>
+<li><strong>Cut away from the pod:</strong> bridges in the middle, rail tabs in the 3 mm gap
+  between rail and pod. Use the front of the jaws, close slowly.</li>
+<li><strong>SCREENS:</strong> its right-angle pin header sticks out toward CHASSIS, over
+  bridge 6. Cut 6 a little toward the CHASSIS side and keep the jaws off the
+  pins.</li>
+<li><strong>Then trim</strong> each pod's leftover stubs back to the perforation in small
+  bites, and file flush with a small file or fine sandpaper (#400 or finer).</li>
+<li><strong>Where to work (e.g. at home):</strong> inside a cardboard box or shallow tray
+  lined with a damp paper towel. It catches the flying bits and the dust.
+  Avoid a plastic bag: plastic builds static.</li>
+<li>Cup your other hand loosely over the jaws (bits can jump) and wear
+  glasses. The fibreglass dust can make skin itch, so gloves are reasonable.
+  Afterwards wipe up with the damp towel (do not blow the dust), fold it and
+  bin it, then wash your hands.</li>
+<li>Filing and sanding make the finest dust. Work lightly over the damp towel,
+  don't breathe the dust in (a mask helps), and keep food and children away.</li>
+</ul>
+<h2 id="2-put-the-screen-back-on-its-pod-if-it-was-removed">2. Put the screen back on its pod (if it was removed)<a class="headerlink" href="#2-put-the-screen-back-on-its-pod-if-it-was-removed" title="Permanent link">&para;</a></h2>
+<p>The Screens pod has <strong>four</strong> sockets (J2 to J5). The screen goes in <strong>J5, the
+top one</strong>, labeled <code>LIT | CCS | DC | RST | TCS | SI | SO | SCK | GND | 3V3 |
+VIN</code>. Upstream only tested screens in J5.</p>
+<ul>
+<li>Match the labels: the screen's <strong>Vin</strong> pin goes to <strong>VIN</strong>, <strong>Lite</strong> to
+  <strong>LIT</strong>.</li>
+<li>J4, just below J5, looks similar. Do not use it.</li>
+<li>The glass is fragile; press on the board edges, not on the glass.</li>
+<li>Hold the Screens pod from behind while you push, or take the pod off
+  first; otherwise the push levers the pod and bends its pins.</li>
+</ul>
+<p><strong>On our bench:</strong> with the labels matched, the screen's two end pins (Lite,
+Vin) sat in J5's two end holes, glass facing out, same side as the pod's
+printed labels. Leave the protective film on until you are done.</p>
+<p><img alt="Screen in J5: Lite at the left end, Vin at the right end" src="../img/bench/screen-in-j5.jpg" width="600" /></p>
+<h2 id="3-attach-each-pod">3. Attach each pod<a class="headerlink" href="#3-attach-each-pod" title="Permanent link">&para;</a></h2>
+<p>Every ECU has the same 26-pin socket (2 rows of 13), but the sockets face
+different directions depending on where they sit on the board.</p>
+<ol>
+<li><strong>Find pin 1</strong> on the main board socket: the <strong>square pad</strong>, labeled
+   <code>3V3_ECU</code>. Pin 2 is +5V, pin 4 is GND.</li>
+<li>Line the pod's pins up with the socket. <strong>Check both ends of both rows.</strong>
+   The mistake to avoid is a pod shifted by one column: it still goes in, but
+   puts 5 V on the wrong pins.</li>
+<li>Press straight down, evenly, supporting the main board from underneath.</li>
+<li>Compare with upstream's photo of an assembled board and its per-ECU
+   socket diagrams (links below) before powering on.</li>
+</ol>
+<p><strong>On our bench:</strong></p>
+<ul>
+<li>BODY, CHASSIS and POWERTRAIN lie flat, components up, overhanging the
+  board edge. SCREENS stands upright with its printed side facing the
+  middle of the board.</li>
+<li>A thin band (about 2 mm) of bare gold pin stays visible between each flat
+  pod and its socket. It was the same on all three pods, so it is how these
+  connectors stack, not a half-seated pod. What matters is that the band is
+  the <strong>same height at both ends</strong>.</li>
+<li>The flat pods have no standoffs. If one droops, push it level again and
+  prop its far end (folded card works) so its weight does not lever the
+  pins.</li>
+<li>We checked each pod by photo before pressing: both ends of the pin row
+  flush with both ends of the socket.</li>
+</ul>
+<p><img alt="BODY held over the ECU D socket before pressing" src="../img/bench/body-over-ecu-d.jpg" width="600" /></p>
+<p><img alt="Side view: the same thin band of bare pin along the whole connector (arrows: equal at both ends)" src="../img/bench/body-gap-side.jpg" width="600" /></p>
+<h2 id="4-first-power-with-pods">4. First power with pods<a class="headerlink" href="#4-first-power-with-pods" title="Permanent link">&para;</a></h2>
+<p>Power from a phone charger first, as in <a href="../first-power/">step 2</a>. Then
+follow upstream's "Trying Out Controls": the bottom of ECU A's screen shows
+the status of each control; move each one and watch it change.</p>
+<p>LEDs on the Body pod (ECU D), per upstream:</p>
+<table>
+<thead>
+<tr>
+<th>LED</th>
+<th>Meaning</th>
+<th>Try</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D1 / D2</td>
+<td>left / right turn indicator</td>
+<td>joystick left / right (ECU C)</td>
+</tr>
+<tr>
+<td>D3, D4, D5</td>
+<td>clearance, low beam, high beam</td>
+<td>lighting switch (ECU B)</td>
+</tr>
+<tr>
+<td>D6</td>
+<td>"battery"</td>
+<td>engine key to ACC or IGN</td>
+</tr>
+<tr>
+<td>D7</td>
+<td>"check engine"</td>
+<td>self-driving mode only; see upstream</td>
+</tr>
+<tr>
+<td>D8</td>
+<td>parking brake</td>
+<td>side brake, or brake slider</td>
+</tr>
+</tbody>
+</table>
+<p>"Battery" and "check engine" do not mean anything is wrong with the board.
+If the screen does not show <code>STEER 0%</code> with the steering knob centred, the
+ECU B firmware does not match the potentiometer type (see upstream).</p>
+<p>The knob caps can fall off; keep them.</p>
+<p><strong>On our bench</strong> (phone charger, all four pods): the screen started at once
+with a falling-character animation and a status bar <code>STEER BRAKE ACCEL HB</code>.
+Every fitted control changed it:</p>
+<p><img alt="First power with all four pods: screen running, BODY LEDs lit" src="../img/bench/first-power.jpg" width="600" /></p>
+<table>
+<thead>
+<tr>
+<th>Control</th>
+<th>Pod (ECU)</th>
+<th>What we saw</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Accelerator slider</td>
+<td>POWERTRAIN (C)</td>
+<td>ACCEL 100% → 45% → 0%</td>
+</tr>
+<tr>
+<td>Brake slider</td>
+<td>POWERTRAIN (C)</td>
+<td>BRAKE 100% → 63% → 0%; D8 went out at 0%</td>
+</tr>
+<tr>
+<td>Steering knob</td>
+<td>CHASSIS (B)</td>
+<td>STEER L 98% → R 100%</td>
+</tr>
+<tr>
+<td>Side brake switch</td>
+<td>CHASSIS (B)</td>
+<td>D8 lit again with the brake slider at 0%</td>
+</tr>
+<tr>
+<td>Joystick</td>
+<td>POWERTRAIN (C)</td>
+<td><code>UP</code> / <code>DW</code> beside ACCEL when pushed up / down; right / left switches ECU A's screen (right showed a <code>CAN RX MONITOR</code> page: CAN IDs and their data bytes); centre press shows <code>MD</code>; D2 (right turn indicator) seen lit</td>
+</tr>
+</tbody>
+</table>
+<p>Each value travels over CAN from one ECU to another (to ECU A's screen, or
+ECU D's LEDs), so this also shows the bus works between all four ECUs.</p>
+<p><img alt="Joystick right: ECU A's CAN RX MONITOR page" src="../img/bench/can-rx-monitor.jpg" width="600" /></p>
+<p>Not tested: the lighting switch and the engine key, because SW3 and SW4 are
+not fitted on our board. With SW3 missing, D3, D4 and D5 were lit from
+power-on. That is expected: the firmware reads a missing lighting switch
+as its high-beam position (<a href="../watching-bus/">step 6</a>). On the bus, ECU D
+also reported D1 (left turn) on after a joystick-left press.</p>
+<h2 id="upstream-references">Upstream references<a class="headerlink" href="#upstream-references" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="https://ramn.readthedocs.io/en/latest/quickstart.html">Quick start: Adding Expansions, Trying Out Controls</a></li>
+<li><a href="https://ramn.readthedocs.io/en/latest/hardware/expansions.html">Expansion port: pinout and per-ECU orientation</a></li>
+<li><a href="https://ramn.readthedocs.io/en/latest/hardware/screens.html">Screens</a>,
+  <a href="https://ramn.readthedocs.io/en/latest/hardware/chassis.html">Chassis</a>,
+  <a href="https://ramn.readthedocs.io/en/latest/hardware/powertrain.html">Powertrain</a>,
+  <a href="https://ramn.readthedocs.io/en/latest/hardware/body.html">Body</a></li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../ecu-bcd/" class="md-footer__link md-footer__link--prev" aria-label="Previous: 4. Flash ECU B, C, D (CAN)">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                4. Flash ECU B, C, D (CAN)
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../watching-bus/" class="md-footer__link md-footer__link--next" aria-label="Next: 6. Watching the bus">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                6. Watching the bus
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Text and photos: CC BY 4.0, Kangwon Lee. Code: MIT. Unofficial; not affiliated with Toyota Motor Corporation.
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.footer", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
