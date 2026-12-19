@@ -47,6 +47,7 @@ plugins:
             4. Flash ECU B, C, D (CAN): 4. ECU B, C, D 플래싱 (CAN)
             5. Expansion boards: 5. 확장 보드
             6. Watching the bus: 6. CAN 버스 모니터링
+            Rust demo: Rust 데모
             Troubleshooting: 문제 해결
             Bench log: 작업 기록
             Credits: 기여자
@@ -59,6 +60,7 @@ nav:
       - 4. Flash ECU B, C, D (CAN): ecu-bcd.md
       - 5. Expansion boards: expansions.md
       - 6. Watching the bus: watching-bus.md
+  - Rust demo: demo.md
   - Troubleshooting: troubleshooting.md
   - Bench log: log.md
   - Credits: credits.md
