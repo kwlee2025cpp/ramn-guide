@@ -8,6 +8,7 @@ copyright: >-
 edit_uri: ""
 theme:
   name: material
+  font: false
   features:
     - navigation.sections
     - navigation.footer
